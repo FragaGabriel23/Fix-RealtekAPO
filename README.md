@@ -134,31 +134,40 @@ To skip the language prompt:
 
 | Step | Menu option |
 |---|---|
-| 1 | `[1] Diagnose` — confirm this is your case |
-| 2 | `[3] Apply block` — backs up, cleans, protects, and offers to restart Windows audio so the fix applies immediately |
-| 3 | **Reboot** — the service runs at startup and at other moments during normal use, not all the time; this is what proves the block holds |
-| 4 | `[1] Diagnose` — confirm the endpoint stayed clean |
+| 1 | **See my devices** — shows whether this is your case |
+| 2 | **Fix and protect** — backs up, cleans, protects, and offers to restart Windows audio so the fix applies immediately |
+| 3 | Restart the PC — the service runs at startup and at other moments during normal use, not all the time; this is what proves the block holds |
+| 4 | **See my devices** — confirms the device stayed clean |
 
 ### Menu
 
 ```
-● 2 devices carry Realtek effects they should not have
-  Recommended: option 3, which cleans and prevents it from returning
+┌────────────────────────────────────────────────────────────┐
+│  Realtek APO Fix                                           │
+└────────────────────────────────────────────────────────────┘
 
-MAIN
-  [1] Diagnose             see what is affected
-> [3] Apply block          clean and prevent it from returning
+× 2 devices have the problem
+  Realtek added its effects where it should not. Use "Fix and protect".
 
-OTHER ACTIONS
-  [2] Clean                only remove, without preventing its return
-  [4] Revert block         undo the protection
-  [5] Realtek service      stop, disable or re-enable
-  [9] Restart audio        apply changes without rebooting
+What do you want to do?
 
-  [6] Backups   [7] About   [8] Portugues   [0] Exit
+  1  See my devices
+► 3  Fix and protect   recommended
+  4  Undo the protection
+
+Other options
+  2  Clean only
+  5  Realtek service
+  6  Backups
+  7  About the problem
+  8  Portugues
+  9  Restart the audio
+  0  Exit
 ```
 
-The top of the menu says whether any device is affected and which option to use.
+The top of the menu says whether any device has the problem, and the option that solves it
+starts selected. Move with the arrow keys, or go straight to an option by its number, and
+confirm with ENTER. A line below the options explains the selected one.
 
 Nothing is hardcoded: the service name is detected by scanning the installed services, the
 endpoints are enumerated from the registry, and each CLSID in a chain is resolved to the DLL
@@ -166,9 +175,9 @@ that registers it — which is how the tool tells a Realtek APO from a THX, Dolb
 Creative, Waves, Razer, Sennheiser, SteelSeries or Logitech one, instead of relying on a list
 of known GUIDs.
 
-The diagnosis gives the answer first and ends with the technical details: every CLSID in the
-effects chain of each affected device, with its vendor and the DLL behind it.
-If you open an issue, include that output — it is what makes a report actionable.
+In **See my devices**, the D key opens the technical details: every CLSID in the effects chain
+of each affected device, with its vendor and the DLL behind it.
+If you open an issue, include that screen — it is what makes a report actionable.
 It shows the names of your devices, which may include your own name (a paired phone, for
 instance), so review it before posting.
 
@@ -184,9 +193,9 @@ listed with their state and can be cleaned and blocked too.
 - The original owner of each modified key is saved to `original_owners.txt` in the same folder
 - Cleaning **empties** the affected properties instead of deleting them, and removes only the
   CLSIDs that resolve to Realtek — everything else in the chain is preserved
-- `[4] Revert block` removes the Deny rule and restores the original owner
+- **Undo the protection** removes the Deny rule and restores the original owner
 - Nothing is uninstalled, and the Realtek service is never disabled unless you explicitly ask
-  for it in option `[5]`
+  for it in **Realtek service**
 - When a key is read-only for administrators, the tool takes ownership and grants the
   Administrators group write access before cleaning. The original owner is restored on
   revert; the write permission is left in place.
@@ -198,11 +207,11 @@ listed with their state and can be cleaned and blocked too.
 ## Limitations
 
 - **The endpoint GUID changes when you reinstall Synapse** (or any software that recreates the
-  device). The block is tied to that GUID, so after a reinstall you have to run option `[3]`
+  device). The block is tied to that GUID, so after a reinstall you have to use **Fix and protect**
   again on the new endpoint.
 - If the contamination returns *even with the block applied*, the writer is not this service
-  but another component — most likely the driver itself, via PnP. In that case, option `[5]`
-  (disable the service) is the guaranteed fallback. It does not stop built-in audio from
+  but another component — most likely the driver itself, via PnP. In that case, disabling the service
+  (option **Realtek service**) is the guaranteed fallback. It does not stop built-in audio from
   working; it only removes the Realtek Audio Console effects.
 - Tested on Windows 10 and Windows 11, x64.
 

@@ -14,16 +14,24 @@ project uses [Semantic Versioning](https://semver.org/).
   the "not digitally signed" error of downloaded scripts, bypassing the execution
   policy for that one process only.
 - Releases now include `Fix-RealtekAPO.zip`, with the launcher and the script.
-- The menu and the diagnosis start by saying whether any device is affected and
-  which option to use.
+- The menu starts by saying whether any device has the problem, and the option
+  that solves it starts selected.
+- Fixing and cleaning end by reading the devices again and saying how many are
+  really protected or clean.
 
 ### Changed
-- New look. The menu puts the two main options first, with the same numbers as
-  before. Devices are shown in a table, in everyday words, with those already
-  protected marked, and the technical details moved to the end of the diagnosis.
+- **New interface.** Options are chosen with the arrow keys and ENTER, and the
+  devices with check boxes. The numbers are the same as before, and a line below
+  the options explains the selected one.
+- Options have new names, in everyday words: "Diagnose" is now "See my devices",
+  "Apply block" is "Fix and protect" and "Revert block" is "Undo the protection".
+- Devices are shown in a table, with those already protected marked. The
+  technical details, needed in bug reports, open with the D key.
 - The screens adapt to the width of the window: text wraps at words, and tables
-  become short blocks when there is no room. The menu and the diagnosis redraw
-  themselves when the window is resized.
+  become short blocks when there is no room. The menus and the device lists
+  redraw themselves when the window is resized.
+- Colors were chosen to be readable in every Windows Terminal theme, light ones
+  included.
 
 ### Fixed
 - `-Language` was ignored, and the language was never asked: the tool always

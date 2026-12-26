@@ -15,6 +15,7 @@
       - a message key used in code but never defined, or defined but never used
       - non-ASCII characters (Windows PowerShell 5.1 reads a BOM-less script as
         ANSI and mangles them)
+      - colors that cannot be read in some Windows Terminal theme
       - the version in the script disagreeing with the top of CHANGELOG.md
       - the launcher missing, not ASCII, not CRLF (cmd.exe can misread labels in
         LF files), or pointing at a script that does not exist
@@ -145,6 +146,17 @@ if (-not $assignment) {
 $bytes    = [System.IO.File]::ReadAllBytes($scriptPath)
 $nonAscii = @(for ($i = 0; $i -lt $bytes.Length; $i++) { if ($bytes[$i] -gt 127) { $i } }).Count
 Write-Check ($nonAscii -eq 0) 'ASCII only (Windows PowerShell 5.1 reads it as ANSI)' "$nonAscii non-ASCII bytes"
+
+# These vanish in some Windows Terminal theme. The one 'Gray' allowed is the
+# fallback of $script:TextColor.
+$source    = [System.IO.File]::ReadAllText($scriptPath)
+$badColors = @([regex]::Matches($source, "'(White|Gray|DarkGray|Yellow|Green|Cyan)'|Color (White|Gray|DarkGray|Yellow|Green|Cyan)\b") |
+               ForEach-Object { $_.Value } | Where-Object { $_ -ne "'Gray'" -and $_ -ne 'Color White' })
+$grays     = [regex]::Matches($source, "'Gray'").Count
+$onWhite   = [regex]::Matches($source, 'Color White\b').Count
+$isBlack   = $source.Contains('-ForegroundColor Black -BackgroundColor White')
+Write-Check ($badColors.Count -eq 0 -and $grays -eq 1 -and $onWhite -eq 1 -and $isBlack) 'only colors that can be read in every theme' `
+            "use `$script:TextColor, Red, DarkGreen, DarkYellow or DarkCyan: $($badColors -join ', ')"
 
 # --- version -----------------------------------------------------------------------
 $versionAssign = @(Get-Ast $ast $tAssign | Where-Object { $_.Left.Extent.Text -eq '$script:Version' }) | Select-Object -First 1

@@ -11,7 +11,7 @@ ruled out on a real machine, with the evidence.
 
 ## Files
 
-- `Fix-RealtekAPO.ps1`: the whole tool, in one file of about 2,100 lines. It is the single
+- `Fix-RealtekAPO.ps1`: the whole tool, in one file of about 2,800 lines. It is the single
   source of truth, with no build step.
 - `Fix-RealtekAPO.bat`: double-click launcher that only starts the `.ps1` next to it. The
   `.ps1` asks for elevation itself. No logic goes in the `.bat`.
@@ -19,8 +19,8 @@ ruled out on a real machine, with the evidence.
 - `tests/Launcher.ps1`: behaviour tests for the launcher, elevation and `-Language`, Windows only.
   Run it after changing the `.bat` or the entry point. It simulates elevation, so the real UAC
   prompt has to be tested by hand. `-WithTerminal` also opens the real Windows Terminal.
-- `tests/Interface.ps1`: draws the menu, the diagnosis and the device list with made-up devices in
-  both languages, from 40 to 160 columns. Run it after changing a screen; `-Show` prints them.
+- `tests/Interface.ps1`: draws the screens with made-up devices and presses made-up keys, in both
+  languages, from 40 to 160 columns. Everything that changes Windows is replaced. Run it after changing a screen; `-Show` prints them.
 - `CHANGELOG.md` (Keep a Changelog), plus `README.md` and `README.pt-BR.md`, which must
   stay in step. The investigation is in `docs/`, in both languages.
 
@@ -34,7 +34,7 @@ This form works even when the execution policy blocks downloaded scripts. On Lin
 macOS, use `pwsh -File tests/Validate.ps1`. The validator parses the script without running it, so it is safe on any OS. It checks:
 syntax; functions defined twice; calls to functions that no longer exist; every message
 present in English and Portuguese with matching placeholders; message keys used but
-undefined, or defined but unused; ASCII only; and the version agreeing
+undefined, or defined but unused; ASCII only; colors that some theme hides; and the version agreeing
 across the script, its help block and CHANGELOG. A change is not done until it passes.
 
 The validator cannot test registry behaviour. Anything that touches ACLs, ownership or
@@ -45,7 +45,8 @@ for the output.
 
 1. Comment-based help, then `param()`: `-Language` and the internal `-Relaunched`
 2. `$script:Messages`: every user-facing string, as `'key' = @{ en = '...'; pt = '...' }`
-3. `Get-Text` (aliased `T`), configuration constants, console helpers,
+3. `Get-Text` (aliased `T`), configuration constants, console helpers
+   (`Read-List` is the engine of every menu and check box list),
    `Test-Administrator`, `Find-WindowsTerminal`, `Start-ElevatedProcess`, `Start-ElevatedCopy`
 4. Privileges and ACLs: `Initialize-Privileges` (C# P/Invoke enabling SeTakeOwnership,
    SeRestore and SeBackup), `Set-KeyOwner`, `Edit-KeyAcl`, `Test-KeyWritable`,
@@ -55,9 +56,10 @@ for the output.
    `Show-EndpointTable` (everyday words), `Show-Endpoints` (technical, for bug reports)
 6. One-endpoint operations: `Backup-Endpoint`, `Invoke-EndpointCleanup`,
    `Set-EndpointBlock`, `Remove-EndpointBlock`, `Get-BlockStatus`
-7. Menu actions: `Invoke-Diagnosis`, `Invoke-Cleanup`, `Invoke-Block`, `Invoke-Revert`,
+7. Menu actions: `Select-Endpoints` (check boxes), `Show-ActionResult`, `Invoke-Diagnosis`, `Invoke-Cleanup`, `Invoke-Block`, `Invoke-Revert`,
    `Invoke-ServiceControl`, `Show-Backups`, `Show-About`, `Invoke-AudioRestart`
-8. `Get-Verdict` (what is going on and which option to use), `Show-Menu`, `Select-Language`, then the entry point and the menu loop
+8. `Get-Verdict` (what is going on and which option to use), `Get-MenuRows`, `Read-Menu`,
+   `Select-Language`, then the entry point and the menu loop
 
 ## Conventions
 
@@ -67,16 +69,25 @@ for the output.
   The `.bat` cannot read that table, so its one message is in both languages.
 - Portuguese strings are written without accents (`nao`, `servico`) because the file must
   stay ASCII. Windows PowerShell 5.1 reads a BOM-less script as ANSI.
-- Main screens use everyday words ("affected", "output"). Terms such as endpoint, Render and CLSID
+- Main screens use everyday words ("problem", "output"). Terms such as endpoint, Render and CLSID
   belong in the technical details. Lines and symbols come from `[char]` codes, to stay ASCII.
 - Screens adapt to the window. Write text with `Write-Line`, which wraps it, and keep a paragraph in
   a single message instead of cutting it by hand. Use `-NoWrap` for commands and paths, `Write-Field`
-  for label and value, `Show-EndpointTable` for devices, and `Read-Answer` where a resize must redraw.
+  for label and value, `Show-EndpointTable` for devices, and `Read-List` for choices: it returns
+  `$null` when the screen has to be drawn again.
+- A digit only moves to an option; ENTER confirms. Options keep their numbers between releases, and
+  texts refer to them by name. Where ENTER would change something at once, start on "Back".
+- Call `Clear-KeyBuffer` before asking, so that keys pressed during a slow step do not answer.
+- Colors were measured in the 16 themes of Windows Terminal. Text uses `$script:TextColor`, the
+  window's own color: `White` and `Gray` vanish in light themes. To stand out, only `Red`, `DarkGreen`,
+  `DarkYellow` and `DarkCyan`. A selected row is `Black` on `White`. The validator checks this.
+- Every option stays visible on the menu, which must fit in 25 lines. The user rejected a submenu.
+- Symbols must exist in Consolas, Lucida Console and Courier New: the usual check mark does not.
 - The target is Windows PowerShell 5.1, which is what users have. The script must also
   parse on PowerShell 7.
 - `.gitattributes` keeps `.ps1` and `.bat` files on CRLF. Do not remove those lines.
 - Every registry or ACL change keeps a way back: a `.reg` export before an endpoint is
-  touched, the original owner saved to `original_owners.txt`, and option 4 to revert.
+  touched, the original owner saved to `original_owners.txt`, and "Undo the protection".
 - The version lives in three places that move together: `$script:Version`, the `Version:`
   line in the help block, and the top `## [x.y.z]` of CHANGELOG.md. Use SemVer.
 

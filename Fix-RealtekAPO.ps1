@@ -73,17 +73,15 @@ $script:Messages = @{
 
     # ---- language picker ----------------------------------------------------
     'lang.prompt'            = @{ en = 'Choose language / Escolha o idioma'; pt = 'Choose language / Escolha o idioma' }
-    'lang.optionEn'          = @{ en = '[1] English'; pt = '[1] English' }
-    'lang.optionPt'          = @{ en = '[2] Portugues (Brasil)'; pt = '[2] Portugues (Brasil)' }
-    'lang.choice'            = @{ en = 'Option'; pt = 'Opcao' }
+    'lang.optionEn'          = @{ en = 'English'; pt = 'English' }
+    'lang.optionPt'          = @{ en = 'Portugues (Brasil)'; pt = 'Portugues (Brasil)' }
 
     # ---- generic ------------------------------------------------------------
     'common.yes'             = @{ en = '[Y/n]'; pt = '[S/n]' }
     'common.yesNo'           = @{ en = '[y/N]'; pt = '[s/N]' }
-    'common.pause'           = @{ en = 'Press ENTER to return to the menu...'; pt = 'Pressione ENTER para voltar ao menu...' }
+    'common.pause'           = @{ en = '  Press ENTER to go back to the menu...'; pt = '  Pressione ENTER para voltar ao menu...' }
     'common.option'          = @{ en = 'Option'; pt = 'Opcao' }
     'common.cancelled'       = @{ en = 'Cancelled.'; pt = 'Cancelado.' }
-    'common.nothingSelected' = @{ en = 'Nothing selected.'; pt = 'Nada selecionado.' }
     'common.error'           = @{ en = 'ERROR: {0}'; pt = 'ERRO: {0}' }
     'common.warning'         = @{ en = 'warning: {0}'; pt = 'aviso: {0}' }
     'common.empty'           = @{ en = '(empty)'; pt = '(vazio)' }
@@ -104,46 +102,54 @@ $script:Messages = @{
     'admin.policyHint'       = @{ en = '  If you get an execution policy error, run this first:'; pt = '  Se aparecer erro de politica de execucao, rode antes:' }
 
     # ---- menu ---------------------------------------------------------------
-    'menu.service'           = @{ en = 'Realtek service'; pt = 'Servico Realtek' }
-    'menu.serviceMissing'    = @{ en = 'not found'; pt = 'nao encontrado' }
-    'menu.serviceRunning'    = @{ en = 'running now'; pt = 'em execucao agora' }
-    'menu.serviceStopped'    = @{ en = 'not running now (normal, it only runs at times)'; pt = 'parado agora (normal, so roda em alguns momentos)' }
-    'menu.serviceDisabled'   = @{ en = 'disabled'; pt = 'desativado' }
-    'menu.blocks'            = @{ en = 'Protected devices'; pt = 'Protegidos' }
-    'menu.groupMain'         = @{ en = 'MAIN'; pt = 'PRINCIPAL' }
-    'menu.groupOther'        = @{ en = 'OTHER ACTIONS'; pt = 'OUTRAS ACOES' }
-    'menu.opt1'              = @{ en = 'Diagnose'; pt = 'Diagnostico' }
-    'menu.opt1Desc'          = @{ en = 'see what is affected'; pt = 'ver o que esta afetado' }
-    'menu.opt2'              = @{ en = 'Clean'; pt = 'Limpar' }
-    'menu.opt2Desc'          = @{ en = 'only remove, without preventing its return'; pt = 'so remover, sem impedir que volte' }
-    'menu.opt3'              = @{ en = 'Apply block'; pt = 'Aplicar bloqueio' }
-    'menu.opt3Desc'          = @{ en = 'clean and prevent it from returning'; pt = 'limpar e impedir que volte' }
-    'menu.opt4'              = @{ en = 'Revert block'; pt = 'Reverter bloqueio' }
-    'menu.opt4Desc'          = @{ en = 'undo the protection'; pt = 'desfazer a protecao' }
-    'menu.opt5'              = @{ en = 'Realtek service'; pt = 'Servico Realtek' }
-    'menu.opt5Desc'          = @{ en = 'stop, disable or re-enable'; pt = 'parar, desativar ou reativar' }
-    'menu.opt9'              = @{ en = 'Restart audio'; pt = 'Reiniciar o audio' }
-    'menu.opt9Desc'          = @{ en = 'apply changes without rebooting'; pt = 'aplicar sem reiniciar o PC' }
-    'menu.footer'            = @{ en = '[6] Backups   [7] About   [8] Portugues   [0] Exit'; pt = '[6] Backups   [7] Sobre   [8] English   [0] Sair' }
+    'menu.question'          = @{ en = 'What do you want to do?'; pt = 'O que voce quer fazer?' }
+    'menu.recommended'       = @{ en = 'recommended'; pt = 'recomendado' }
+    'menu.hints'             = @{ en = '{0} or a number: choose   ENTER: confirm'; pt = '{0} ou numero: escolher   ENTER: confirmar' }
+    'menu.hintsMore'         = @{ en = '{0} or a number: choose   ENTER: confirm   ESC: back'; pt = '{0} ou numero: escolher   ENTER: confirmar   ESC: voltar' }
+    'menu.opt1'              = @{ en = 'See my devices'; pt = 'Ver meus dispositivos' }
+    'menu.opt1Desc'          = @{ en = 'Shows which devices have the problem and which are protected.'; pt = 'Mostra quais dispositivos estao com problema e quais estao protegidos.' }
+    'menu.opt2'              = @{ en = 'Clean only'; pt = 'So limpar' }
+    'menu.opt2Desc'          = @{ en = 'Removes the Realtek effects without keeping them from coming back.'; pt = 'Remove os efeitos da Realtek, sem impedir que voltem.' }
+    'menu.opt3'              = @{ en = 'Fix and protect'; pt = 'Corrigir e proteger' }
+    'menu.opt3Desc'          = @{ en = 'Removes the Realtek effects and keeps them from coming back. Makes a backup first.'; pt = 'Remove os efeitos da Realtek e impede que voltem. Faz um backup antes.' }
+    'menu.opt4'              = @{ en = 'Undo the protection'; pt = 'Desfazer a protecao' }
+    'menu.opt4Desc'          = @{ en = 'Lets the Realtek service change the protected devices again.'; pt = 'Permite que a Realtek volte a alterar os dispositivos protegidos.' }
+    'menu.groupOther'        = @{ en = 'Other options'; pt = 'Outras opcoes' }
+    'menu.opt5'              = @{ en = 'Realtek service'; pt = 'Servico da Realtek' }
+    'menu.opt5Desc'          = @{ en = 'Stop, disable or re-enable the service that causes the problem.'; pt = 'Parar, desativar ou reativar o servico que causa o problema.' }
+    'menu.opt6'              = @{ en = 'Backups'; pt = 'Backups' }
+    'menu.opt6Desc'          = @{ en = 'Shows the backups made by this tool and how to restore them.'; pt = 'Mostra os backups feitos por esta ferramenta e como restaurar.' }
+    'menu.opt7'              = @{ en = 'About the problem'; pt = 'Sobre o problema' }
+    'menu.opt7Desc'          = @{ en = 'Explains the cause, how the protection works and what to do if it fails.'; pt = 'Explica a causa, como a protecao funciona e o que fazer se ela falhar.' }
+    'menu.opt8'              = @{ en = 'Portugues'; pt = 'English' }
+    'menu.opt8Desc'          = @{ en = 'Muda o idioma para portugues.'; pt = 'Changes the language to English.' }
+    'menu.opt9'              = @{ en = 'Restart the audio'; pt = 'Reiniciar o audio' }
+    'menu.opt9Desc'          = @{ en = 'Applies the changes without restarting the PC.'; pt = 'Aplica as alteracoes sem reiniciar o PC.' }
+    'menu.back'              = @{ en = 'Back'; pt = 'Voltar' }
+    'menu.backDesc'          = @{ en = 'Goes back to the menu.'; pt = 'Volta para o menu.' }
+    'menu.exit'              = @{ en = 'Exit'; pt = 'Sair' }
+    'menu.exitDesc'          = @{ en = 'Closes the tool. The protection stays active.'; pt = 'Fecha a ferramenta. A protecao continua ativa.' }
 
     # ---- verdict: what is going on and what to do about it -------------------
-    'verdict.affectedOne'    = @{ en = '1 device carries Realtek effects it should not have'; pt = '1 dispositivo com efeitos da Realtek indevidos' }
-    'verdict.affectedMany'   = @{ en = '{0} devices carry Realtek effects they should not have'; pt = '{0} dispositivos com efeitos da Realtek indevidos' }
-    'verdict.adviseBlock'    = @{ en = 'Recommended: option 3, which cleans and prevents it from returning'; pt = 'Recomendado: opcao 3, que limpa e impede que volte' }
-    'verdict.adviseClean'    = @{ en = 'Recommended: option 2, which removes them'; pt = 'Recomendado: opcao 2, que remove esses efeitos' }
-    'verdict.adviseNotHeld'  = @{ en = 'The block is on but did not hold. Option 7 explains what to do'; pt = 'O bloqueio esta ativo, mas nao segurou. A opcao 7 explica o que fazer' }
-    'verdict.protected'      = @{ en = 'All good: no device is affected'; pt = 'Tudo certo: nenhum dispositivo afetado' }
-    'verdict.clean'          = @{ en = 'No device is affected right now'; pt = 'Nenhum dispositivo afetado agora' }
-    'verdict.adviseLater'    = @{ en = 'If the sound problem returns, run option 1 again'; pt = 'Se o problema no som voltar, rode a opcao 1 de novo' }
+    'verdict.affectedOne'    = @{ en = '1 device has the problem'; pt = '1 dispositivo com problema' }
+    'verdict.affectedMany'   = @{ en = '{0} devices have the problem'; pt = '{0} dispositivos com problema' }
+    'verdict.adviseBlock'    = @{ en = 'Realtek added its effects where it should not. Use "Fix and protect".'; pt = 'A Realtek colocou efeitos onde nao devia. Use "Corrigir e proteger".' }
+    'verdict.adviseClean'    = @{ en = 'Realtek effects were left behind. Use "Clean only".'; pt = 'Sobraram efeitos da Realtek. Use "So limpar".' }
+    'verdict.adviseNotHeld'  = @{ en = 'They are protected, but it did not hold. See "About the problem".'; pt = 'Ha protecao, mas ela nao segurou. Veja "Sobre o problema".' }
+    'verdict.clean'          = @{ en = 'All good: no device has the problem'; pt = 'Tudo certo: nenhum dispositivo com problema' }
+    'verdict.adviseLater'    = @{ en = 'If the sound gets bad again, come back here and check.'; pt = 'Se o som voltar a ficar ruim, volte aqui e confira.' }
+    'verdict.protectedCount' = @{ en = 'Protected devices: {0}'; pt = 'Dispositivos protegidos: {0}' }
     'verdict.noService'      = @{ en = 'No Realtek audio service on this PC'; pt = 'Nao ha servico de audio da Realtek neste PC' }
     'verdict.adviseNoService' = @{ en = 'This tool does not apply to it'; pt = 'Esta ferramenta nao se aplica a ele' }
 
     # ---- diagnosis ----------------------------------------------------------
-    'diag.title'             = @{ en = 'DIAGNOSIS'; pt = 'DIAGNOSTICO' }
-    'diag.devicesSection'    = @{ en = 'Devices'; pt = 'Dispositivos' }
-    'diag.detailsSection'    = @{ en = 'Technical details (include them when reporting a problem)'; pt = 'Detalhes tecnicos (inclua ao relatar um problema)' }
+    'diag.title'             = @{ en = 'MY DEVICES'; pt = 'MEUS DISPOSITIVOS' }
+    'diag.hints'             = @{ en = 'D: technical details   ENTER: back to the menu'; pt = 'D: detalhes tecnicos   ENTER: voltar ao menu' }
+    'diag.hintsDetails'      = @{ en = 'ENTER: back to the devices'; pt = 'ENTER: voltar aos dispositivos' }
+    'diag.detailsTitle'      = @{ en = 'TECHNICAL DETAILS'; pt = 'DETALHES TECNICOS' }
+    'diag.detailsNote'       = @{ en = '  Include this screen when reporting a problem. It shows the names of your devices, so review it first.'; pt = '  Inclua esta tela ao relatar um problema. Ela mostra os nomes dos seus dispositivos, entao revise antes.' }
     'diag.toolVersion'       = @{ en = '    Tool version  : {0}'; pt = '    Versao       : {0}' }
-    'diag.inactiveNote'      = @{ en = '  Devices that are not connected change nothing for now, but the problem comes with them once they are. Option 3 already takes care of them.'; pt = '  Dispositivos que nao estao conectados nao atrapalham agora, mas o problema vem junto quando forem usados. A opcao 3 ja cuida deles.' }
+    'diag.inactiveNote'      = @{ en = '  Devices that are not connected change nothing for now, but the problem comes with them once they are. "Fix and protect" already takes care of them.'; pt = '  Dispositivos que nao estao conectados nao atrapalham agora, mas o problema vem junto quando forem usados. "Corrigir e proteger" ja cuida deles.' }
     'diag.serviceName'       = @{ en = '    Internal name : {0}'; pt = '    Nome interno : {0}' }
     'diag.serviceDisplay'    = @{ en = '    Display name  : {0}'; pt = '    Exibicao     : {0}' }
     'diag.serviceState'      = @{ en = '    State         : {0} / {1}'; pt = '    Estado       : {0} / {1}' }
@@ -164,10 +170,10 @@ $script:Messages = @{
     'ep.colName'             = @{ en = 'Name'; pt = 'Nome' }
     'ep.colDevice'           = @{ en = 'Device'; pt = 'Dispositivo' }
     'ep.colStatus'           = @{ en = 'Status'; pt = 'Situacao' }
-    'ep.affected'            = @{ en = 'AFFECTED'; pt = 'AFETADO' }
-    'ep.affectedBlocked'     = @{ en = 'AFFECTED, even with the block'; pt = 'AFETADO, mesmo com bloqueio' }
+    'ep.affected'            = @{ en = 'problem'; pt = 'com problema' }
+    'ep.affectedBlocked'     = @{ en = 'problem, even protected'; pt = 'com problema, mesmo protegido' }
     'ep.protected'           = @{ en = 'protected'; pt = 'protegido' }
-    'ep.isRealtek'           = @{ en = 'Realtek (normal)'; pt = 'Realtek (normal)' }
+    'ep.isRealtek'           = @{ en = 'Realtek, normal'; pt = 'Realtek, normal' }
     'ep.contaminated'        = @{ en = 'CONTAMINATED'; pt = 'CONTAMINADO' }
     'ep.realtekNative'       = @{ en = 'Realtek (native)'; pt = 'Realtek (nativo)' }
     'ep.ok'                  = @{ en = 'ok'; pt = 'ok' }
@@ -184,13 +190,14 @@ $script:Messages = @{
     'ep.fxMfxOffload'        = @{ en = 'MFX offload'; pt = 'MFX offload' }
 
     # ---- selection ----------------------------------------------------------
-    'sel.noCandidates'       = @{ en = 'No active non-Realtek device was found.'; pt = 'Nenhum dispositivo nao-Realtek ativo foi encontrado.' }
+    'sel.noCandidates'       = @{ en = '  No connected device besides the Realtek ones was found.'; pt = '  Nenhum dispositivo conectado, alem dos da Realtek, foi encontrado.' }
     'sel.hintNumbers'        = @{ en = 'Type the numbers separated by commas (e.g. 1,2)'; pt = 'Digite os numeros separados por virgula (ex: 1,2)' }
     'sel.hintKeys'           = @{ en = 'ENTER = all affected   |   A = all   |   C = cancel'; pt = 'ENTER = todos os afetados   |   T = todos   |   C = cancelar' }
     'sel.choose'             = @{ en = 'Choose'; pt = 'Escolha' }
-    'sel.noneContaminated'   = @{ en = 'No device is affected; nothing selected.'; pt = 'Nenhum dispositivo afetado; nada selecionado.' }
-    'sel.titleClean'         = @{ en = 'Devices to clean'; pt = 'Dispositivos para limpar' }
-    'sel.titleProtect'       = @{ en = 'Devices to protect'; pt = 'Dispositivos a proteger' }
+    'sel.title'              = @{ en = 'Choose the devices'; pt = 'Escolha os dispositivos' }
+    'sel.noneAffected'       = @{ en = '  None has the problem now, but you can check any of them.'; pt = '  Nenhum esta com problema agora, mas voce pode marcar qualquer um.' }
+    'sel.checkOne'           = @{ en = '  Nothing is checked. Use the SPACE key to check a device, or ESC to go back.'; pt = '  Nada marcado. Use a tecla ESPACO para marcar um dispositivo, ou ESC para voltar.' }
+    'sel.hints'              = @{ en = '{0}: move   SPACE: check   A: all   ENTER: continue   ESC: cancel'; pt = '{0}: mover   ESPACO: marcar   T: todos   ENTER: continuar   ESC: cancelar' }
 
     # ---- backup -------------------------------------------------------------
     'backup.saved'           = @{ en = '    backup: {0}'; pt = '    backup: {0}' }
@@ -202,29 +209,38 @@ $script:Messages = @{
     'backup.folderEmpty'     = @{ en = 'The folder exists but is empty.'; pt = 'Pasta existe, mas esta vazia.' }
     'backup.folder'          = @{ en = 'Folder: {0}'; pt = 'Pasta: {0}' }
     'backup.restoreHint'     = @{ en = 'To restore a backup, run as administrator:'; pt = 'Para restaurar um backup, rode como administrador:' }
-    'backup.restoreNote'     = @{ en = 'Note: importing restores values but does not remove keys created after the backup. Use option 2 (Clean) for that.'; pt = 'Obs: a importacao restaura valores, mas nao remove chaves criadas depois do backup. Use a opcao 2 (Limpar) para isso.' }
+    'backup.restoreNote'     = @{ en = 'Note: importing restores values but does not remove keys created after the backup. Use "Clean only" for that.'; pt = 'Obs: a importacao restaura valores, mas nao remove chaves criadas depois do backup. Use "So limpar" para isso.' }
 
     # ---- cleaning -----------------------------------------------------------
-    'clean.title'            = @{ en = 'CLEAN CURRENT CONTAMINATION'; pt = 'LIMPAR CONTAMINACAO ATUAL' }
-    'clean.intro'            = @{ en = 'Removes the Realtek APOs from the effects chain, preserving THX, Dolby and any other legitimate effects of the device.'; pt = 'Remove os APOs da Realtek da cadeia de efeitos, preservando THX, Dolby e quaisquer outros efeitos legitimos do dispositivo.' }
-    'clean.confirm'          = @{ en = 'Back up and clean {0} device(s)?'; pt = 'Fazer backup e limpar {0} dispositivo(s)?' }
+    'clean.title'            = @{ en = 'CLEAN ONLY'; pt = 'SO LIMPAR' }
+    'clean.intro'            = @{ en = 'Removes the Realtek effects and keeps THX, Dolby and any other effect of the device. Nothing stops them from coming back: for that, use "Fix and protect".'; pt = 'Remove os efeitos da Realtek e mantem THX, Dolby e qualquer outro efeito do dispositivo. Nada impede que eles voltem: para isso, use "Corrigir e proteger".' }
+    'clean.confirm'          = @{ en = '  Back up and clean {0} device(s)?'; pt = '  Fazer backup e limpar {0} dispositivo(s)?' }
     'clean.nothingHere'      = @{ en = '    no Realtek entries found on this endpoint'; pt = '    nada de Realtek encontrado neste endpoint' }
     'clean.nothingToDo'      = @{ en = '    nothing to clean (no FX chain)'; pt = '    nada a limpar (sem cadeia FX)' }
     'clean.capxAsk'          = @{ en = '    Also try to remove the CAPX subkey (optional, cosmetic)?'; pt = '    Tentar remover tambem a subchave CAPX (opcional, cosmetico)?' }
     'clean.capxKept'         = @{ en = '    the CAPX subkey could not be removed - this does not matter: the service recreates it on every run and the effects chain stays clean.'; pt = '    a subchave CAPX nao pudo ser removida - isso nao importa: o servico a recria a cada execucao e a cadeia de efeitos continua limpa.' }
     'clean.capxRemoved'      = @{ en = '    CAPX subkey removed'; pt = '    subchave CAPX removida' }
-    'clean.warnReturns'      = @{ en = 'NOTE: without the block, contamination comes back on the next run.'; pt = 'ATENCAO: sem o bloqueio, a contaminacao volta na proxima execucao.' }
+    'clean.warnReturns'      = @{ en = 'Without the protection, the problem comes back the next time the Realtek service runs.'; pt = 'Sem a protecao, o problema volta na proxima vez que o servico da Realtek rodar.' }
+    'clean.doneOne'          = @{ en = 'Done! 1 device is clean'; pt = 'Pronto! 1 dispositivo limpo' }
+    'clean.doneMany'         = @{ en = 'Done! {0} devices are clean'; pt = 'Pronto! {0} dispositivos limpos' }
 
     # ---- block --------------------------------------------------------------
-    'block.title'            = @{ en = 'APPLY PERMANENT BLOCK'; pt = 'APLICAR BLOQUEIO PERMANENTE' }
-    'block.howTitle'         = @{ en = 'How it works:'; pt = 'Como funciona:' }
+    'block.title'            = @{ en = 'FIX AND PROTECT'; pt = 'CORRIGIR E PROTEGER' }
+    'block.intro'            = @{ en = 'Makes a backup, removes the Realtek effects and keeps the Realtek service from putting them back. Synapse, THX, Dolby and the built-in audio of the PC keep working as before.'; pt = 'Faz um backup, remove os efeitos da Realtek e impede o servico da Realtek de coloca-los de volta. Synapse, THX, Dolby e o audio do proprio PC continuam funcionando como antes.' }
+    'block.howTitle'         = @{ en = 'HOW THE PROTECTION WORKS'; pt = 'COMO A PROTECAO FUNCIONA' }
     'block.how1'             = @{ en = '  1. Windows gives the Realtek service an identity of its own (the "per-service SID" feature, officially supported)'; pt = '  1. O Windows da ao servico Realtek uma identidade propria (recurso "SID por servico", suportado oficialmente)' }
     'block.how2'             = @{ en = '  2. A rule is applied denying write access to that identity alone on the effects key of the chosen device'; pt = '  2. E aplicada uma regra negando escrita APENAS a essa identidade na chave de efeitos do dispositivo escolhido' }
-    'block.notTitle'         = @{ en = 'What is NOT affected:'; pt = 'O que NAO e afetado:' }
+    'block.notTitle'         = @{ en = 'WHAT DOES NOT CHANGE'; pt = 'O QUE NAO MUDA' }
     'block.not1'             = @{ en = '  - Synapse, THX, Dolby and other apps keep configuring normally'; pt = '  - Synapse, THX, Dolby e demais apps continuam configurando normalmente' }
     'block.not2'             = @{ en = '  - Realtek onboard audio keeps all of its effects'; pt = '  - O audio Realtek onboard continua com todos os efeitos' }
     'block.not3'             = @{ en = '  - No driver or service is uninstalled'; pt = '  - Nenhum driver ou servico e desinstalado' }
-    'block.confirm'          = @{ en = 'Apply the block to {0} device(s)?'; pt = 'Aplicar bloqueio em {0} dispositivo(s)?' }
+    'block.confirm'          = @{ en = '  Fix and protect {0} device(s)?'; pt = '  Corrigir e proteger {0} dispositivo(s)?' }
+    'block.doneOne'          = @{ en = 'Done! 1 device is protected'; pt = 'Pronto! 1 dispositivo protegido' }
+    'block.doneMany'         = @{ en = 'Done! {0} devices are protected'; pt = 'Pronto! {0} dispositivos protegidos' }
+    'block.doneAdvice'       = @{ en = 'To confirm, restart the PC and look at "See my devices" again.'; pt = 'Para confirmar, reinicie o PC e olhe "Ver meus dispositivos" de novo.' }
+    'result.section'         = @{ en = 'Result'; pt = 'Resultado' }
+    'result.failed'          = @{ en = '{0} of {1} device(s) could not be done'; pt = '{0} de {1} dispositivo(s) nao deram certo' }
+    'result.failedAdvice'    = @{ en = 'The messages above say why. You can try again.'; pt = 'As mensagens acima dizem o motivo. Voce pode tentar de novo.' }
     'block.serviceMissing'   = @{ en = 'Realtek service not found - nothing to block.'; pt = 'Servico Realtek nao encontrado - nada a bloquear.' }
     'block.stopSection'      = @{ en = 'Stopping the service'; pt = 'Parando o servico' }
     'block.stopped'          = @{ en = '    service stopped'; pt = '    servico parado' }
@@ -240,18 +256,13 @@ $script:Messages = @{
     'block.applied'          = @{ en = '    block applied to: {0}'; pt = '    bloqueio aplicado em: {0}' }
     'block.errAdmin'         = @{ en = '    Confirm PowerShell was opened as Administrator.'; pt = '    Confirme que o PowerShell foi aberto como Administrador.' }
     'block.errAv'            = @{ en = '    If it persists, security software may be preventing registry permission changes.'; pt = '    Se persistir, algum antivirus/protecao pode estar impedindo alteracoes de permissao no registro.' }
-    'block.nextSection'      = @{ en = 'Next steps'; pt = 'Proximos passos' }
-    'block.next1'            = @{ en = '1. Set the Realtek service back to Automatic, if you want it running:'; pt = '1. Deixe o servico Realtek em Automatico, se desejar:' }
-    'block.next2'            = @{ en = '2. RESTART the computer.'; pt = '2. REINICIE o computador.' }
-    'block.next2b'           = @{ en = '   (the service runs at every startup and at other moments during normal use, reapplying the change each time it runs)'; pt = '   (o servico roda a cada inicializacao e tambem em outros momentos de uso, reaplicando a alteracao a cada execucao)' }
-    'block.next3'            = @{ en = '3. Run option 1 (Diagnose) afterwards to confirm.'; pt = '3. Rode a opcao 1 (Diagnostico) depois para conferir.' }
-    'block.fallback'         = @{ en = 'If it still gets contaminated, whatever writes is not this service; in that case use option 4 to revert and option 5 to disable the service, which is the guaranteed fallback.'; pt = 'Se ainda assim contaminar, quem escreve nao e este servico; nesse caso use a opcao 4 para reverter e a opcao 5 para desativar o servico, que e a alternativa garantida.' }
+    'block.next1'            = @{ en = 'The Realtek service does not start by itself. If you use its effects on the built-in audio, bring it back with:'; pt = 'O servico da Realtek nao inicia sozinho. Se voce usa os efeitos dele no audio do PC, reative com:' }
 
     # ---- revert -------------------------------------------------------------
-    'revert.title'           = @{ en = 'REVERT BLOCK'; pt = 'REVERTER BLOQUEIO' }
-    'revert.none'            = @{ en = 'No applied block was found.'; pt = 'Nenhum bloqueio aplicado foi encontrado.' }
-    'revert.section'         = @{ en = 'Devices with a block'; pt = 'Dispositivos com bloqueio' }
-    'revert.confirm'         = @{ en = 'Remove the block from every listed device?'; pt = 'Remover o bloqueio de todos os listados?' }
+    'revert.title'           = @{ en = 'UNDO THE PROTECTION'; pt = 'DESFAZER A PROTECAO' }
+    'revert.none'            = @{ en = 'No protected device was found.'; pt = 'Nenhum dispositivo protegido foi encontrado.' }
+    'revert.section'         = @{ en = 'Protected devices'; pt = 'Dispositivos protegidos' }
+    'revert.confirm'         = @{ en = 'Remove the protection from all of them?'; pt = 'Remover a protecao de todos eles?' }
     'revert.removed'         = @{ en = '    block removed from: {0}'; pt = '    bloqueio removido de: {0}' }
     'revert.notFoundHere'    = @{ en = '    no block found on this endpoint'; pt = '    nenhum bloqueio encontrado neste endpoint' }
     'revert.ownerRestored'   = @{ en = '    original owner restored'; pt = '    proprietario original restaurado' }
@@ -272,17 +283,19 @@ $script:Messages = @{
     'audio.manualHint'       = @{ en = 'To do it by hand later:'; pt = 'Para fazer manualmente depois:' }
 
     # ---- service control ----------------------------------------------------
-    'svc.title'              = @{ en = 'REALTEK SERVICE CONTROL'; pt = 'CONTROLAR O SERVICO REALTEK' }
+    'svc.title'              = @{ en = 'REALTEK SERVICE'; pt = 'SERVICO DA REALTEK' }
     'svc.notFound'           = @{ en = 'Realtek service not found.'; pt = 'Servico Realtek nao encontrado.' }
     'svc.name'               = @{ en = 'Service : {0}'; pt = 'Servico : {0}' }
     'svc.state'              = @{ en = 'State   : {0}'; pt = 'Estado  : {0}' }
     'svc.startup'            = @{ en = 'Startup : {0}'; pt = 'Inicio  : {0}' }
     'svc.warn1'              = @{ en = 'Disabling the service is the most reliable fix, but you lose the Realtek Audio Console effects on the built-in speakers.'; pt = 'Desativar o servico e a solucao mais garantida, porem voce perde os efeitos do Realtek Audio Console no audio interno do aparelho.' }
     'svc.warn3'              = @{ en = 'Sound playback itself does NOT stop working.'; pt = 'A reproducao de som NAO para de funcionar.' }
-    'svc.opt1'               = @{ en = '[1] Disable service (stop and mark as Disabled)'; pt = '[1] Desativar servico (para e marca como Desabilitado)' }
-    'svc.opt2'               = @{ en = '[2] Re-enable service (Automatic + start)'; pt = '[2] Reativar servico (Automatico + iniciar)' }
-    'svc.opt3'               = @{ en = '[3] Just stop it now (keep the startup type)'; pt = '[3] Apenas parar agora (sem mudar o tipo de inicio)' }
-    'svc.opt0'               = @{ en = '[0] Back'; pt = '[0] Voltar' }
+    'svc.opt1'               = @{ en = 'Disable'; pt = 'Desativar' }
+    'svc.opt1Desc'           = @{ en = 'Stops the service and keeps it from starting again.'; pt = 'Para o servico e impede que ele volte a iniciar.' }
+    'svc.opt2'               = @{ en = 'Re-enable'; pt = 'Reativar' }
+    'svc.opt2Desc'           = @{ en = 'Makes the service start by itself again, and starts it.'; pt = 'Faz o servico voltar a iniciar sozinho, e o inicia.' }
+    'svc.opt3'               = @{ en = 'Just stop it now'; pt = 'So parar agora' }
+    'svc.opt3Desc'           = @{ en = 'Stops the service, which still starts again by itself later.'; pt = 'Para o servico, que ainda volta a iniciar sozinho depois.' }
     'svc.doneDisabled'       = @{ en = 'Service stopped and disabled.'; pt = 'Servico parado e desabilitado.' }
     'svc.doneEnabled'        = @{ en = 'Service set to Automatic and started.'; pt = 'Servico em Automatico e iniciado.' }
     'svc.doneStopped'        = @{ en = 'Service stopped.'; pt = 'Servico parado.' }
@@ -295,12 +308,12 @@ $script:Messages = @{
     'about.cause'            = @{ en = '  The Realtek audio service walks the Windows audio endpoints and appends its APOs (effects) to the effects chain of devices that are not Realtek. With two audio processors acting on the same stream, the symptoms above appear.'; pt = '  O servico de audio da Realtek percorre os endpoints de audio do Windows e anexa os APOs (efeitos) da Realtek a cadeia de efeitos de dispositivos que nao sao Realtek. Com dois processadores de audio atuando sobre o mesmo fluxo, surgem os sintomas acima.' }
     'about.regNote'          = @{ en = '  The effects chain is stored at:'; pt = '  A cadeia de efeitos fica registrada em:' }
     'about.orderTitle'       = @{ en = 'RECOMMENDED ORDER'; pt = 'ORDEM RECOMENDADA' }
-    'about.order1'           = @{ en = '  1) Diagnose  - confirm this is your case'; pt = '  1) Diagnostico  - confirma se o seu caso e este' }
-    'about.order2'           = @{ en = '  2) Block     - cleans and protects (backs up first)'; pt = '  2) Bloquear     - limpa e aplica a protecao (faz backup antes)' }
-    'about.order3'           = @{ en = '  3) Reboot    - the service also runs during normal use'; pt = '  3) Reiniciar    - o servico tambem roda durante o uso normal' }
-    'about.order4'           = @{ en = '  4) Diagnose  - check the result'; pt = '  4) Diagnostico  - confere o resultado' }
-    'about.failTitle'        = @{ en = 'IF THE BLOCK DOES NOT HOLD'; pt = 'SE O BLOQUEIO NAO SEGURAR' }
-    'about.fail'             = @{ en = '  It means whatever writes is not this service, but another component (likely the driver itself, via PnP). The guaranteed alternative is disabling the service (option 5), which does not stop built-in audio from working - it only removes the Realtek Audio Console effects.'; pt = '  Significa que quem escreve nao e este servico, e sim outro componente (provavelmente o proprio driver, via PnP). A alternativa garantida e desativar o servico (opcao 5), o que nao impede o audio interno de funcionar - apenas remove os efeitos do Realtek Audio Console.' }
+    'about.order1'           = @{ en = '  1) See my devices   - shows whether this is your case'; pt = '  1) Ver meus dispositivos  - mostra se o seu caso e este' }
+    'about.order2'           = @{ en = '  2) Fix and protect  - cleans and protects (backs up first)'; pt = '  2) Corrigir e proteger    - limpa e protege (faz backup antes)' }
+    'about.order3'           = @{ en = '  3) Restart the PC   - the service runs at startup'; pt = '  3) Reiniciar o PC         - o servico roda na inicializacao' }
+    'about.order4'           = @{ en = '  4) See my devices   - confirms the result'; pt = '  4) Ver meus dispositivos  - confirma o resultado' }
+    'about.failTitle'        = @{ en = 'IF THE PROTECTION DOES NOT HOLD'; pt = 'SE A PROTECAO NAO SEGURAR' }
+    'about.fail'             = @{ en = '  It means whatever writes is not this service, but another component (likely the driver itself, via PnP). The guaranteed alternative is disabling the service (option "Realtek service"), which does not stop built-in audio from working - it only removes the Realtek Audio Console effects.'; pt = '  Significa que quem escreve nao e este servico, e sim outro componente (provavelmente o proprio driver, via PnP). A alternativa garantida e desativar o servico (opcao "Servico da Realtek"), o que nao impede o audio interno de funcionar - apenas remove os efeitos do Realtek Audio Console.' }
     'about.warnTitle'        = @{ en = 'DISCLAIMER'; pt = 'AVISO' }
     'about.warn'             = @{ en = '  This tool changes Windows registry permissions and values. Backups are created automatically, but use at your own risk.'; pt = '  Esta ferramenta altera permissoes e valores do registro do Windows. Backups sao gerados automaticamente, mas use por sua conta e risco.' }
 
@@ -405,6 +418,22 @@ $script:AdminsSid = 'S-1-5-32-544'
 # Drawn from character codes so this file stays ASCII.
 $script:LineChar = [string][char]0x2500
 $script:DotChar  = [string][char]0x25CF
+$script:GoodChar = [string][char]0x221A   # the usual check mark and cross are
+$script:BadChar  = [string][char]0x00D7   # missing from the classic console fonts
+$script:ArrowChar = [string][char]0x25BA
+$script:MoveChars = [string][char]0x2191 + [char]0x2193
+$script:CornerChars = [string[]][char[]](0x250C, 0x2510, 0x2514, 0x2518, 0x2502)
+$script:ToolName = 'Realtek APO Fix'
+
+# Themes change what a color name looks like, so only the ones that can be read in
+# every Windows Terminal theme are used: the window's own color for text, and Red,
+# DarkGreen, DarkYellow and DarkCyan to stand out. White and Gray vanish in light
+# themes. A selected row is Black on White.
+$script:TextColor = 'Gray'
+try {
+    $windowColor = $Host.UI.RawUI.ForegroundColor
+    if ([Enum]::IsDefined([ConsoleColor], $windowColor)) { $script:TextColor = "$windowColor" }
+} catch { }
 
 # Text wider than this is tiring to read, however large the window is.
 $script:MaxTextWidth = 100
@@ -416,6 +445,13 @@ function Get-ScreenWidth {
     try { $width = $Host.UI.RawUI.WindowSize.Width - 1 } catch { }
     if ($width -le 0) { return 79 }
     return [Math]::Max(30, $width)
+}
+
+function Get-ScreenHeight {
+    $height = 0
+    try { $height = $Host.UI.RawUI.WindowSize.Height } catch { }
+    if ($height -le 0) { return 25 }
+    return $height
 }
 
 function Split-Text {
@@ -439,7 +475,7 @@ function Write-Line {
         after the "1." or "-" of a list item. -NoWrap is for commands and paths,
         which must stay in one piece to be copied.
     #>
-    param([string]$Text = '', [string]$Color = 'Gray', [switch]$NoWrap)
+    param([string]$Text = '', [string]$Color = $script:TextColor, [switch]$NoWrap)
 
     if ($Text -eq '') { Write-Host ''; return }
     if ($NoWrap)      { Write-Host $Text -ForegroundColor $Color; return }
@@ -455,7 +491,7 @@ function Write-Line {
 
 function Write-Field {
     # A label and its value side by side; the value wraps in its own column.
-    param([string]$Label, [string]$Value, [int]$LabelWidth, [string]$LabelColor = 'DarkGray', [string]$ValueColor = 'Gray')
+    param([string]$Label, [string]$Value, [int]$LabelWidth, [string]$LabelColor = $script:TextColor, [string]$ValueColor = $script:TextColor)
 
     $room = [Math]::Min((Get-ScreenWidth), $script:MaxTextWidth) - $LabelWidth
     if ($room -lt 20 -and $Value.Length -gt $room) {
@@ -474,12 +510,12 @@ function Write-Field {
 
 function Write-Rule {
     # A horizontal line up to the edge of the text, after an optional title.
-    param([string]$Title, [string]$Color = 'DarkGray')
+    param([string]$Title, [string]$Color = 'DarkCyan')
 
     $width = [Math]::Min((Get-ScreenWidth), $script:MaxTextWidth) - 2
     Write-Host '  ' -NoNewline
     if ($Title) {
-        Write-Host "$Title " -NoNewline -ForegroundColor White
+        Write-Host "$Title " -NoNewline -ForegroundColor $script:TextColor
         $width -= $Title.Length + 1
     }
     Write-Host ($script:LineChar * [Math]::Max(0, $width)) -ForegroundColor $Color
@@ -489,7 +525,7 @@ function Write-Header {
     param([string]$Text)
     Clear-Host
     Write-Host ''
-    Write-Line "  $Text" 'Cyan'
+    Write-Line "  $Text" 'DarkCyan'
     Write-Rule -Color DarkCyan
 }
 
@@ -497,63 +533,265 @@ function Write-Section {
     param([string]$Text)
     Write-Host ''
     if ($Text.Length + 6 -lt (Get-ScreenWidth)) { Write-Rule -Title $Text; return }
-    Write-Line "  $Text" 'White'
+    Write-Line "  $Text" $script:TextColor
     Write-Rule
 }
 
 function Format-Cell {
     # Pads or shortens a text to a fixed width, for table columns.
     param([string]$Text, [int]$Width)
-    if ($Text.Length -gt $Width) { return $Text.Substring(0, $Width - 3) + '...' }
+    if ($Text.Length -gt $Width) {
+        if ($Width -le 3) { return $Text.Substring(0, $Width) }
+        return $Text.Substring(0, $Width - 3) + '...'
+    }
     return $Text.PadRight($Width)
 }
 
 function Confirm-Action {
     param([string]$Question, [switch]$DefaultNo)
     $suffix = if ($DefaultNo) { T 'common.yesNo' } else { T 'common.yes' }
+    Clear-KeyBuffer
     $answer = Read-Host "$Question $suffix"
     if ([string]::IsNullOrWhiteSpace($answer)) { return (-not $DefaultNo) }
     # accepts S (sim) and Y (yes) so it works in both languages
     return ($answer -match '^[SsYy]')
 }
 
-function Read-Answer {
+function Test-KeyInput {
+    # False where keys cannot be read one by one, such as PowerShell ISE.
+    try { [void][Console]::KeyAvailable; return $true } catch { return $false }
+}
+
+function Clear-KeyBuffer {
+    # Drops the keys pressed while the tool was busy, so that they do not answer
+    # a question the user has not seen yet.
+    if (-not (Test-KeyInput)) { return }
+    while ([Console]::KeyAvailable) { [void][Console]::ReadKey($true) }
+}
+
+function Read-Key {
+    # Waits for a key. Returns $null when the window width changes, so that the
+    # caller can draw the screen again.
+    $width = Get-ScreenWidth
+    while (-not [Console]::KeyAvailable) {
+        Start-Sleep -Milliseconds 40
+        if ((Get-ScreenWidth) -eq $width) { continue }
+        # Wait for the drag to settle instead of drawing at every step.
+        do { $width = Get-ScreenWidth; Start-Sleep -Milliseconds 120 } while ((Get-ScreenWidth) -ne $width)
+        return $null
+    }
+    return [Console]::ReadKey($true)
+}
+
+function Get-CursorRow {
+    try { return [Console]::CursorTop } catch { return 0 }
+}
+
+function Move-CursorUp {
+    # Goes back over the lines just written. Returns $false when they have
+    # scrolled out of reach.
+    param([int]$Lines)
+    $top = [Console]::CursorTop - $Lines
+    if ($top -lt 0) { return $false }
+    [Console]::SetCursorPosition(0, $top)
+    return $true
+}
+
+function Set-CursorVisible {
+    param([bool]$Visible)
+    try { [Console]::CursorVisible = $Visible } catch { }
+}
+
+function New-Segment {
+    # A piece of a line with its own color. The name of a row is the part that
+    # is highlighted when the row is the current one.
+    param([string]$Text, [string]$Color = $script:TextColor, [switch]$IsName)
+    return [pscustomobject]@{ Text = $Text; Color = $Color; IsName = [bool]$IsName }
+}
+
+function Write-Segments {
+    # Writes one line, cut and padded to the window, so that it can be written
+    # again over itself without leaving anything behind.
+    param([array]$Segments, [switch]$Current)
+
+    $room = Get-ScreenWidth
+    foreach ($segment in $Segments) {
+        if ($room -le 0) { break }
+        $text = $segment.Text
+        if ($text.Length -gt $room) { $text = Format-Cell $text.TrimEnd() $room }
+        if ($Current -and $segment.IsName) {
+            Write-Host $text -NoNewline -ForegroundColor Black -BackgroundColor White
+        } else {
+            Write-Host $text -NoNewline -ForegroundColor $segment.Color
+        }
+        $room -= $text.Length
+    }
+    Write-Host (' ' * [Math]::Max(0, $room))
+}
+
+function Split-Hints {
+    # Hints are separated by three spaces. Puts them in as few lines as fit,
+    # never splitting one of them.
+    param([string]$Text, [int]$Width)
+
+    $line = ''
+    foreach ($item in ($Text -split '\s{3,}')) {
+        if ($line -and ($line.Length + 3 + $item.Length) -gt $Width) { $line; $line = '' }
+        $line = if ($line) { "$line   $item" } else { $item }
+    }
+    $line
+}
+
+function New-ListState {
+    # What has to survive a redraw: the current row, the first one on the screen
+    # and, in a list with check boxes, which are checked. Above is how many lines
+    # of the screen come before the list.
+    param([int]$Index = 0, [bool[]]$Checked = @())
+    return [pscustomobject]@{ Index = $Index; Top = 0; Checked = $Checked; Above = 0 }
+}
+
+function Write-List {
     <#
-        Reads a line like Read-Host, but returns $null as soon as the window width
-        changes, so the caller can draw the screen again. Falls back to Read-Host
-        where keys cannot be read one by one.
+        Draws the rows, the description of the current one and the key hints, and
+        returns how many lines that took. Rows that do not fit the window height
+        scroll with the current one.
     #>
-    param([string]$Prompt)
+    param([array]$Rows, $State, [string]$Hints, [switch]$Multi)
 
-    try { [void][Console]::KeyAvailable } catch { return (Read-Host $Prompt) }
+    $width       = [Math]::Min((Get-ScreenWidth), $script:MaxTextWidth)
+    $hintLines   = @(Split-Hints -Text $Hints -Width ($width - 2))
+    # Always as tall as the longest description, so that nothing below it moves.
+    $textHeight  = ($Rows | ForEach-Object { if ($_.Description) { @(Split-Text -Text $_.Description -Width ($width - 4)).Count } else { 0 } } |
+                    Measure-Object -Maximum).Maximum
+    $rowHeight   = @($Rows[0].Lines).Count
+    $extra       = $hintLines.Count + $textHeight + 3
+    $room        = (Get-ScreenHeight) - $State.Above - $extra
+    $page        = [Math]::Min($Rows.Count, [Math]::Max(3, [Math]::Floor($room / $rowHeight)))
+    # In a short window, showing every option matters more than the group titles.
+    $headings    = @($Rows | Where-Object { $_.Heading }).Count * 2
+    $useHeadings = ($Rows.Count * $rowHeight + $headings) -le $room
 
-    $text = if ($Prompt) { $Prompt + ': ' } else { '' }
-    Write-Host $text -NoNewline
-    $width  = Get-ScreenWidth
-    $answer = ''
-    while ($true) {
-        while (-not [Console]::KeyAvailable) {
-            Start-Sleep -Milliseconds 40
-            if ((Get-ScreenWidth) -ne $width) {
-                # Wait for the drag to settle instead of drawing at every step.
-                do { $width = Get-ScreenWidth; Start-Sleep -Milliseconds 120 } while ((Get-ScreenWidth) -ne $width)
-                return $null
+    if ($State.Index -lt $State.Top)               { $State.Top = $State.Index }
+    if ($State.Index -ge $State.Top + $page)       { $State.Top = $State.Index - $page + 1 }
+    if ($State.Top -gt $Rows.Count - $page)        { $State.Top = $Rows.Count - $page }
+
+    $height = 0
+    for ($i = $State.Top; $i -lt $State.Top + $page; $i++) {
+        $isCurrent = ($i -eq $State.Index)
+        $marker    = if ($isCurrent) { "  $($script:ArrowChar) " } else { '    ' }
+        $box       = if (-not $Multi) { '' } elseif ($State.Checked[$i]) { '[x] ' } else { '[ ] ' }
+        $prefix    = @((New-Segment $marker 'DarkCyan'), (New-Segment $box $script:TextColor))
+        if ($useHeadings -and $Rows[$i].Heading) {
+            Write-Segments (New-Segment '')
+            Write-Segments (New-Segment "  $($Rows[$i].Heading)" $script:TextColor)
+            $height += 2
+        }
+        foreach ($line in $Rows[$i].Lines) {
+            Write-Segments -Segments ($prefix + $line.Segments) -Current:$isCurrent
+            $prefix = @(New-Segment (' ' * ($marker.Length + $box.Length)))
+            $height++
+        }
+    }
+    if ($page -lt $Rows.Count) {
+        Write-Segments (New-Segment "    $($State.Top + 1)-$($State.Top + $page) / $($Rows.Count)" $script:TextColor)
+        $height++
+    }
+
+    Write-Segments (New-Segment '')
+    $height++
+    if ($textHeight -gt 0) {
+        $text = @(Split-Text -Text $Rows[$State.Index].Description -Width ($width - 4))
+        for ($i = 0; $i -lt $textHeight; $i++) {
+            $line = if ($i -lt $text.Count) { $text[$i] } else { '' }
+            Write-Segments (New-Segment "    $line" $script:TextColor)
+        }
+        Write-Segments (New-Segment '')
+        $height += $textHeight + 1
+    }
+    foreach ($line in $hintLines) {
+        Write-Segments (New-Segment "  $line" 'DarkCyan')
+        $height++
+    }
+    return $height
+}
+
+function Find-RowIndex {
+    param([array]$Rows, [string]$Key)
+    for ($i = 0; $i -lt $Rows.Count; $i++) { if ($Rows[$i].Key -eq $Key) { return $i } }
+    return -1
+}
+
+function Read-List {
+    <#
+        Lets the user move through the rows with the arrows, or go straight to one
+        by its number, and confirm with ENTER. A number never acts by itself.
+
+        Returns Action and Key: 'pick' for ENTER, 'cancel' for ESC, 'other' for a
+        typed option that does not exist. Returns $null when the screen has to be
+        drawn again; $State keeps the position.
+    #>
+    param([array]$Rows, $State, [string]$Hints, [switch]$Multi)
+
+    if (-not (Test-KeyInput)) {
+        [void](Write-List -Rows $Rows -State $State -Hints $Hints)
+        $answer = "$(Read-Host ('  ' + (T 'common.option')))".Trim()
+        if ($answer) {
+            $index = Find-RowIndex -Rows $Rows -Key $answer
+            if ($index -lt 0) { return [pscustomobject]@{ Action = 'other'; Key = $answer } }
+            $State.Index = $index
+        }
+        return [pscustomobject]@{ Action = 'pick'; Key = $Rows[$State.Index].Key }
+    }
+
+    $State.Above = Get-CursorRow
+    Set-CursorVisible $false
+    try {
+        while ($true) {
+            $height = Write-List -Rows $Rows -State $State -Hints $Hints -Multi:$Multi
+            $key    = Read-Key
+            if ($null -eq $key) { return $null }
+
+            $typed = "$($key.KeyChar)".ToUpperInvariant()
+            $name  = "$($key.Key)"
+            if ($name -eq 'Enter')  { return [pscustomobject]@{ Action = 'pick'; Key = $Rows[$State.Index].Key } }
+            if ($name -eq 'Escape') { return [pscustomobject]@{ Action = 'cancel'; Key = '' } }
+
+            if     ($name -eq 'UpArrow')   { $State.Index = ($State.Index + $Rows.Count - 1) % $Rows.Count }
+            elseif ($name -eq 'DownArrow') { $State.Index = ($State.Index + 1) % $Rows.Count }
+            elseif ($name -eq 'Home')      { $State.Index = 0 }
+            elseif ($name -eq 'End')       { $State.Index = $Rows.Count - 1 }
+            elseif ($Multi) {
+                if ($name -eq 'Spacebar') { $State.Checked[$State.Index] = -not $State.Checked[$State.Index] }
+                if ($typed -eq 'A' -or $typed -eq 'T') {   # A = all / T = todos
+                    $check = ($State.Checked -contains $false)
+                    for ($i = 0; $i -lt $Rows.Count; $i++) { $State.Checked[$i] = $check }
+                }
+                if ($typed -eq 'C') { return [pscustomobject]@{ Action = 'cancel'; Key = '' } }
             }
+            elseif ($typed -match '^[0-9A-Z]$') {
+                $index = Find-RowIndex -Rows $Rows -Key $typed
+                if ($index -ge 0) { $State.Index = $index }
+            }
+
+            if (-not (Move-CursorUp $height)) { return $null }
         }
-        $key = [Console]::ReadKey($true)
-        if ($key.Key -eq 'Enter') { Write-Host ''; return $answer }
-        if ($key.Key -eq 'Backspace') {
-            if ($answer) { $answer = $answer.Substring(0, $answer.Length - 1); Write-Host "`b `b" -NoNewline }
-        } elseif (-not [char]::IsControl($key.KeyChar)) {
-            $answer += $key.KeyChar
-            Write-Host $key.KeyChar -NoNewline
-        }
+    } finally {
+        Set-CursorVisible $true
     }
 }
 
+function New-MenuRow {
+    # -Heading starts a group: it is written above the row.
+    param([string]$Key, [string]$Name, [string]$Description, [string]$Recommended, [string]$Heading)
+    $segments = @((New-Segment "$Key " $script:TextColor), (New-Segment " $Name " $script:TextColor -IsName))
+    if ($Key -eq $Recommended) { $segments += New-Segment "  $(T 'menu.recommended')" 'DarkGreen' }
+    return [pscustomobject]@{ Key = $Key; Description = $Description; Heading = $Heading; Lines = @([pscustomobject]@{ Segments = $segments }) }
+}
+
 function Wait-Menu {
+    Clear-KeyBuffer
     Write-Host ''
-    Write-Host (T 'common.pause') -ForegroundColor DarkGray
+    Write-Host (T 'common.pause') -ForegroundColor $script:TextColor
     [void](Read-Host)
 }
 
@@ -598,7 +836,7 @@ function Start-ElevatedProcess {
         if ($reason -is [System.ComponentModel.Win32Exception] -and $reason.NativeErrorCode -eq $userRefused) {
             return 'refused'
         }
-        Write-Line (T 'common.warning' @($reason.Message)) 'DarkGray'
+        Write-Line (T 'common.warning' @($reason.Message)) $script:TextColor
         return 'failed'
     }
 }
@@ -687,7 +925,7 @@ public class PrivHelper {
             Add-Type -TypeDefinition $source -Language CSharp -ErrorAction Stop
         }
     } catch {
-        Write-Line (T 'priv.loadFailed') 'Yellow'
+        Write-Line (T 'priv.loadFailed') 'DarkYellow'
         return $false
     }
 
@@ -958,7 +1196,7 @@ function Grant-KeyWriteAccess {
 
     if (Test-KeyWritable -PsPath $PsPath) { return $true }
 
-    if (-not $Quiet) { Write-Line (T 'acl.grantNeeded') 'Yellow' }
+    if (-not $Quiet) { Write-Line (T 'acl.grantNeeded') 'DarkYellow' }
 
     $originalOwner = Get-KeyOwner -PsPath $PsPath
     if ($originalOwner) { Save-OriginalOwner -PsPath $PsPath -Sid $originalOwner }
@@ -980,16 +1218,16 @@ function Grant-KeyWriteAccess {
         Edit-KeyAcl -PsPath $PsPath -Action $grantRule
 
         if (Test-KeyWritable -PsPath $PsPath) {
-            if (-not $Quiet) { Write-Line (T 'acl.granted') 'Green' }
+            if (-not $Quiet) { Write-Line (T 'acl.granted') 'DarkGreen' }
             return $true
         }
-        if (-not $Quiet) { Write-Line (T 'acl.grantFailed') 'Yellow' }
+        if (-not $Quiet) { Write-Line (T 'acl.grantFailed') 'DarkYellow' }
         return $false
 
     } catch {
         if (-not $Quiet) {
             Write-Line (T 'common.error' @($_.Exception.Message)) 'Red'
-            Write-Line (T 'acl.grantFailed') 'Yellow'
+            Write-Line (T 'acl.grantFailed') 'DarkYellow'
         }
         return $false
     }
@@ -1002,7 +1240,7 @@ function Show-KeyAccessSummary {
     #>
     param([string]$PsPath)
 
-    Write-Line (T 'acl.dumpTitle') 'DarkGray'
+    Write-Line (T 'acl.dumpTitle') $script:TextColor
 
     $owner = Get-KeyOwner -PsPath $PsPath
     if ($owner) {
@@ -1010,20 +1248,20 @@ function Show-KeyAccessSummary {
             $ownerName = (New-Object System.Security.Principal.SecurityIdentifier($owner)
                          ).Translate([System.Security.Principal.NTAccount]).Value
         } catch { $ownerName = $owner }
-        Write-Line ("      owner : {0}" -f $ownerName) 'DarkGray'
+        Write-Line ("      owner : {0}" -f $ownerName) $script:TextColor
     }
 
     $acl = Get-KeyAclSafe -PsPath $PsPath
     if (-not $acl) {
-        Write-Line (T 'acl.dumpUnreadable') 'DarkGray'
+        Write-Line (T 'acl.dumpUnreadable') $script:TextColor
         return
     }
 
     foreach ($rule in $acl.Access) {
         Write-Line ("      {0,-5} {1,-42} {2}" -f `
-                    $rule.AccessControlType, $rule.IdentityReference.Value, $rule.RegistryRights) 'DarkGray'
+                    $rule.AccessControlType, $rule.IdentityReference.Value, $rule.RegistryRights) $script:TextColor
     }
-    Write-Line (T 'acl.dumpHint') 'Yellow'
+    Write-Line (T 'acl.dumpHint') 'DarkYellow'
 }
 
 function Save-OriginalOwner {
@@ -1395,12 +1633,13 @@ function Get-EndpointTitle {
 
 function Get-EndpointStatus {
     param($Endpoint, [bool]$Blocked)
-    $key, $color = if ($Endpoint.IsContaminated -and $Blocked) { 'ep.affectedBlocked', 'Yellow' }
+    $key, $color = if ($Endpoint.IsContaminated -and $Blocked) { 'ep.affectedBlocked', 'DarkYellow' }
                    elseif ($Endpoint.IsContaminated)           { 'ep.affected', 'Red' }
-                   elseif ($Endpoint.IsRealtekNative)          { 'ep.isRealtek', 'DarkGray' }
-                   elseif ($Blocked)                           { 'ep.protected', 'Green' }
-                   else                                        { 'ep.ok', 'Gray' }
-    return [pscustomobject]@{ Text = (T $key); Color = $color }
+                   elseif ($Endpoint.IsRealtekNative)          { 'ep.isRealtek', $script:TextColor }
+                   elseif ($Blocked)                           { 'ep.protected', 'DarkGreen' }
+                   else                                        { 'ep.ok', $script:TextColor }
+    $icon = if ($Endpoint.IsContaminated) { "$($script:BadChar) " } elseif ($color -eq 'DarkGreen') { "$($script:GoodChar) " } else { '' }
+    return [pscustomobject]@{ Text = $icon + (T $key); Color = $color }
 }
 
 function Get-TableLayout {
@@ -1428,53 +1667,72 @@ function Get-TableLayout {
     return [pscustomobject]@{ Kind = $kind; Name = $name; Device = $device }
 }
 
-function Show-EndpointTable {
-    <#
-        The endpoints in everyday words: a table, or two lines each in a narrow
-        window. -Numbered adds the numbers the user picks from; without a service
-        name, blocks are not looked up.
-    #>
-    param([array]$Endpoints, [string]$ServiceName, [switch]$Numbered)
+function Get-EndpointRows {
+    # What the lists show of each endpoint, in everyday words. Without a service
+    # name, blocks are not looked up.
+    param([array]$Endpoints, [string]$ServiceName)
 
-    if ($Endpoints.Count -eq 0) { Write-Line (T 'ep.noneFound') 'DarkGray'; return }
-
-    $rows = @(foreach ($endpoint in $Endpoints) {
+    foreach ($endpoint in $Endpoints) {
         $blocked = [bool]($ServiceName -and (Get-BlockStatus -Endpoint $endpoint -ServiceName $ServiceName))
         $status  = Get-EndpointStatus -Endpoint $endpoint -Blocked $blocked
         $state   = if ($endpoint.IsActive) { '' } else { " [$(Get-EndpointStateText -Endpoint $endpoint)]" }
         [pscustomobject]@{
             Kind   = Get-DirectionText -Endpoint $endpoint
             Name   = $endpoint.Name
-            Device = if ($endpoint.DeviceName) { $endpoint.DeviceName } else { Get-DeviceBus -Endpoint $endpoint }
+            Device = if ($endpoint.DeviceName) { $endpoint.DeviceName } else { "$(Get-DeviceBus -Endpoint $endpoint)" }
             Status = $status.Text + $state
             Color  = $status.Color
         }
-    })
-    $header = [pscustomobject]@{ Kind = (T 'ep.colKind'); Name = (T 'ep.colName'); Device = (T 'ep.colDevice'); Status = (T 'ep.colStatus') }
+    }
+}
 
+function Get-EndpointHeader {
+    return [pscustomobject]@{
+        Kind = (T 'ep.colKind'); Name = (T 'ep.colName'); Device = (T 'ep.colDevice'); Status = (T 'ep.colStatus'); Color = 'DarkCyan'
+    }
+}
+
+function Get-EndpointLines {
+    # One row as a table line or, without a layout, as a block of three lines.
+    param($Row, $Layout, [switch]$IsHeader)
+
+    $colors = if ($IsHeader) { @('DarkCyan') * 3 } else { @($script:TextColor) * 3 }
+    if ($Layout) {
+        return [pscustomobject]@{ Segments = @(
+            (New-Segment ($Row.Kind.PadRight($Layout.Kind) + '  ') $colors[0])
+            (New-Segment (Format-Cell $Row.Name $Layout.Name) $colors[1] -IsName)
+            (New-Segment ('  ' + (Format-Cell $Row.Device $Layout.Device) + '  ') $colors[2])
+            (New-Segment $Row.Status $Row.Color)
+        ) }
+    }
+    [pscustomobject]@{ Segments = @(New-Segment "$($Row.Name) ($($Row.Kind))" $colors[1] -IsName) }
+    [pscustomobject]@{ Segments = @(New-Segment "  $($Row.Device)" $colors[2]) }
+    [pscustomobject]@{ Segments = @(New-Segment "  $($Row.Status)" $Row.Color) }
+}
+
+function Show-EndpointTable {
+    <#
+        The endpoints in everyday words: a table, or a few lines each in a narrow
+        window. -Numbered adds the numbers to pick from, where keys cannot be read.
+    #>
+    param([array]$Endpoints, [string]$ServiceName, [switch]$Numbered)
+
+    if ($Endpoints.Count -eq 0) { Write-Line (T 'ep.noneFound') $script:TextColor; return }
+
+    $rows   = @(Get-EndpointRows -Endpoints $Endpoints -ServiceName $ServiceName)
+    $header = Get-EndpointHeader
     $indent = if ($Numbered) { 2 + "[$($rows.Count)] ".Length } else { 2 }
     $layout = Get-TableLayout -Rows (@($header) + $rows) -Room ((Get-ScreenWidth) - $indent)
+    $blank  = New-Segment (' ' * $indent)
 
-    if ($layout) {
-        Write-Host ((' ' * $indent) + $header.Kind.PadRight($layout.Kind + 2) + $header.Name.PadRight($layout.Name + 2) +
-                    $header.Device.PadRight($layout.Device + 2) + $header.Status) -ForegroundColor DarkGray
-    }
+    if ($layout) { Write-Segments (@($blank) + (Get-EndpointLines -Row $header -Layout $layout -IsHeader).Segments) }
     for ($i = 0; $i -lt $rows.Count; $i++) {
-        $row    = $rows[$i]
-        $number = if ($Numbered) { "  [$($i + 1)]" } else { '' }
-        Write-Host $number.PadRight($indent) -NoNewline -ForegroundColor White
-        if ($layout) {
-            Write-Host ($row.Kind.PadRight($layout.Kind) + '  ') -NoNewline -ForegroundColor Gray
-            Write-Host ((Format-Cell $row.Name $layout.Name) + '  ') -NoNewline -ForegroundColor White
-            Write-Host ((Format-Cell $row.Device $layout.Device) + '  ') -NoNewline -ForegroundColor DarkCyan
-            Write-Host $row.Status -ForegroundColor $row.Color
-            continue
+        $prefix = if ($Numbered) { New-Segment "  [$($i + 1)]".PadRight($indent) $script:TextColor } else { $blank }
+        foreach ($line in @(Get-EndpointLines -Row $rows[$i] -Layout $layout)) {
+            Write-Segments (@($prefix) + $line.Segments)
+            $prefix = $blank
         }
-        $room = (Get-ScreenWidth) - $indent
-        Write-Host (Format-Cell "$($row.Name) ($($row.Kind))" $room).TrimEnd() -ForegroundColor White
-        if ($row.Device) { Write-Line ((' ' * ($indent + 2)) + $row.Device) 'DarkCyan' }
-        Write-Line ((' ' * ($indent + 2)) + $row.Status) $row.Color
-        if ($i -lt $rows.Count - 1) { Write-Host '' }
+        if (-not $layout -and $i -lt $rows.Count - 1) { Write-Host '' }
     }
 }
 
@@ -1489,7 +1747,7 @@ function Show-Endpoints {
                  else                               { T 'ep.noFx' }
 
         Write-Line ("    {0,-8} {1} [{2}] {3} | {4}" -f $endpoint.Kind, $endpoint.Name,
-                    (Get-EndpointStateText -Endpoint $endpoint), $label, (Get-DeviceHint -Endpoint $endpoint)) 'DarkGray'
+                    (Get-EndpointStateText -Endpoint $endpoint), $label, (Get-DeviceHint -Endpoint $endpoint)) $script:TextColor
     }
 }
 
@@ -1497,7 +1755,7 @@ function Show-ChainDetail {
     param($Endpoint)
 
     if (-not $Endpoint.HasFx) {
-        Write-Line (T 'diag.noFxChain') 'DarkGray'
+        Write-Line (T 'diag.noFxChain') $script:TextColor
         return
     }
 
@@ -1506,13 +1764,13 @@ function Show-ChainDetail {
         $label = T $item.LabelKey
 
         if ($item.Clsids.Count -eq 0) {
-            Write-Line ("    {0,-12} : {1}" -f $label, (T 'common.empty')) 'DarkGray'
+            Write-Line ("    {0,-12} : {1}" -f $label, (T 'common.empty')) $script:TextColor
             continue
         }
 
         $text  = ($item.Owners -join ' + ')
-        $color = if ($item.Owners -contains 'Realtek') { 'Red' } else { 'Green' }
-        Write-Field -Label ("    {0,-12} : " -f $label) -Value $text -LabelWidth 19 -LabelColor Gray -ValueColor $color
+        $color = if ($item.Owners -contains 'Realtek') { 'Red' } else { 'DarkGreen' }
+        Write-Field -Label ("    {0,-12} : " -f $label) -Value $text -LabelWidth 19 -LabelColor $script:TextColor -ValueColor $color
 
         # One line per CLSID with the DLL behind it. This is what makes a bug
         # report useful, and it names the effects the vendor map does not know.
@@ -1521,7 +1779,7 @@ function Show-ChainDetail {
             $shown = if (-not $dll)        { T 'ep.clsidNotRegistered' }
                      elseif ($dll -match '\\') { ($dll -split '\\')[-1] }
                      else                    { $dll }
-            Write-Line ("      {0}  {1,-12} {2}" -f $item.Clsids[$i], $item.Owners[$i], $shown) 'DarkGray'
+            Write-Line ("      {0}  {1,-12} {2}" -f $item.Clsids[$i], $item.Owners[$i], $shown) $script:TextColor
         }
     }
 }
@@ -1563,7 +1821,7 @@ function Invoke-EndpointCleanup {
     param($Endpoint)
 
     if (-not $Endpoint.HasFx) {
-        Write-Line (T 'clean.nothingToDo') 'DarkGray'
+        Write-Line (T 'clean.nothingToDo') $script:TextColor
         return $false
     }
 
@@ -1596,7 +1854,7 @@ function Invoke-EndpointCleanup {
             $after  = if ($kept.Count -eq 0) { T 'common.empty' }
                       else { (($item.Owners | Where-Object { $_ -ne 'Realtek' }) -join '+') }
 
-            Write-Line ("    {0,-12} : {1}  ->  {2}" -f $label, $before, $after) 'Green'
+            Write-Line ("    {0,-12} : {1}  ->  {2}" -f $label, $before, $after) 'DarkGreen'
             $changed = $true
         } catch {
             Write-Line (T 'common.error' @("$label - $($_.Exception.Message)")) 'Red'
@@ -1613,7 +1871,7 @@ function Invoke-EndpointCleanup {
         if (Confirm-Action (T 'clean.capxAsk') -DefaultNo) {
             try {
                 Remove-RegistryKeyTreeForced -ParentPsPath $Endpoint.FxPath -Name $script:CapxSubKey
-                Write-Line (T 'clean.capxRemoved') 'Green'
+                Write-Line (T 'clean.capxRemoved') 'DarkGreen'
                 $changed = $true
             } catch {
                 # Not an error worth alarming anyone about: the key holds only
@@ -1624,7 +1882,7 @@ function Invoke-EndpointCleanup {
         }
     }
 
-    if (-not $changed) { Write-Line (T 'clean.nothingHere') 'DarkGray' }
+    if (-not $changed) { Write-Line (T 'clean.nothingHere') $script:TextColor }
     return $changed
 }
 
@@ -1643,7 +1901,7 @@ function Enable-ServiceSid {
 
     $output = & sc.exe sidtype $ServiceName unrestricted 2>&1
     if ($LASTEXITCODE -eq 0) {
-        Write-Line (T 'block.sidEnabled') 'Green'
+        Write-Line (T 'block.sidEnabled') 'DarkGreen'
         return $true
     }
     Write-Line (T 'block.sidFailed' @($output)) 'Red'
@@ -1656,7 +1914,7 @@ function Set-EndpointBlock {
     # If FxProperties does not exist yet, protect the endpoint itself with
     # inheritance so the rule applies once the subkey is created.
     $target = if ($Endpoint.HasFx) { $Endpoint.FxPath } else { $Endpoint.PsPath }
-    if (-not $Endpoint.HasFx) { Write-Line (T 'block.noFxInherit') 'Yellow' }
+    if (-not $Endpoint.HasFx) { Write-Line (T 'block.noFxInherit') 'DarkYellow' }
 
     # Record the original owner so it can be restored on revert.
     $originalOwner = Get-KeyOwner -PsPath $target
@@ -1666,7 +1924,7 @@ function Set-EndpointBlock {
             $ownerName = (New-Object System.Security.Principal.SecurityIdentifier($originalOwner)
                          ).Translate([System.Security.Principal.NTAccount]).Value
         } catch { $ownerName = $originalOwner }
-        Write-Line (T 'block.currentOwner' @($ownerName)) 'DarkGray'
+        Write-Line (T 'block.currentOwner' @($ownerName)) $script:TextColor
     }
 
     try {
@@ -1692,13 +1950,13 @@ function Set-EndpointBlock {
 
         Edit-KeyAcl -PsPath $target -Action $applyRule
 
-        Write-Line (T 'block.applied' @($target)) 'Green'
+        Write-Line (T 'block.applied' @($target)) 'DarkGreen'
         return $true
 
     } catch {
         Write-Line (T 'common.error' @($_.Exception.Message)) 'Red'
-        Write-Line (T 'block.errAdmin') 'Yellow'
-        Write-Line (T 'block.errAv') 'Yellow'
+        Write-Line (T 'block.errAdmin') 'DarkYellow'
+        Write-Line (T 'block.errAv') 'DarkYellow'
         return $false
     }
 }
@@ -1732,7 +1990,7 @@ function Remove-EndpointBlock {
 
             Edit-KeyAcl -PsPath $target -Action $removeRule
 
-            Write-Line (T 'revert.removed' @($target)) 'Green'
+            Write-Line (T 'revert.removed' @($target)) 'DarkGreen'
             $removed = $true
 
             if ($RestoreOwner) {
@@ -1742,7 +2000,7 @@ function Remove-EndpointBlock {
                         Set-KeyOwner -PsPath $target -TargetSid $originalSid
                         Write-Line (T 'revert.ownerRestored') 'DarkGreen'
                     } catch {
-                        Write-Line (T 'revert.ownerFailed') 'Yellow'
+                        Write-Line (T 'revert.ownerFailed') 'DarkYellow'
                     }
                 }
             }
@@ -1751,7 +2009,7 @@ function Remove-EndpointBlock {
         }
     }
 
-    if (-not $removed) { Write-Line (T 'revert.notFoundHere') 'DarkGray' }
+    if (-not $removed) { Write-Line (T 'revert.notFoundHere') $script:TextColor }
     return $removed
 }
 
@@ -1774,8 +2032,37 @@ function Get-BlockStatus {
 #  SELECTION
 # ==============================================================================
 
+function Read-EndpointNumbers {
+    # The numbers of the endpoints, typed. Only where keys cannot be read.
+    param([array]$Candidates, [string]$ServiceName)
+
+    Show-EndpointTable -Endpoints $Candidates -ServiceName $ServiceName -Numbered
+    Write-Line ''
+    Write-Line (T 'sel.hintNumbers') $script:TextColor
+    Write-Line (T 'sel.hintKeys') $script:TextColor
+    $answer = Read-Host (T 'sel.choose')
+
+    if ($answer -match '^[Cc]')   { return @() }
+    if ($answer -match '^[AaTt]') { return $Candidates }   # A = all / T = todos
+    if ([string]::IsNullOrWhiteSpace($answer)) { return @($Candidates | Where-Object { $_.IsContaminated }) }
+
+    $selected = @()
+    foreach ($token in ($answer -split ',')) {
+        $token = $token.Trim()
+        if ($token -match '^\d+$') {
+            $index = [int]$token - 1
+            if ($index -ge 0 -and $index -lt $Candidates.Count) { $selected += $Candidates[$index] }
+        }
+    }
+    return $selected
+}
+
 function Select-Endpoints {
-    param([array]$Endpoints, [string]$TitleKey = 'sel.titleProtect', [string]$ServiceName)
+    <#
+        Draws the screen of an action and lets the user check the devices for it.
+        The affected ones start checked.
+    #>
+    param([array]$Endpoints, [string]$HeaderText, [string]$IntroText, [string]$ServiceName)
 
     # Active endpoints, plus inactive ones that are contaminated. Leaving the
     # latter out made the menu report contamination the user could not fix;
@@ -1783,39 +2070,66 @@ function Select-Endpoints {
     $candidates = @($Endpoints | Where-Object {
         -not $_.IsRealtekNative -and ($_.IsActive -or $_.IsContaminated)
     })
+    $affected = @($candidates | Where-Object { $_.IsContaminated })
+    $state    = New-ListState -Checked ([bool[]]@($candidates | ForEach-Object { $_.IsContaminated }))
+    $indent   = 8   # the arrow and the check box
+    $note, $noteColor = if ($affected.Count -eq 0) { (T 'sel.noneAffected'), $script:TextColor } else { '', $script:TextColor }
+    Clear-KeyBuffer
 
-    if ($candidates.Count -eq 0) {
-        Write-Line (T 'sel.noCandidates') 'Yellow'
-        return @()
-    }
-
-    Write-Section (T $TitleKey)
-
-    Show-EndpointTable -Endpoints $candidates -ServiceName $ServiceName -Numbered
-
-    Write-Line ''
-    Write-Line (T 'sel.hintNumbers') 'DarkGray'
-    Write-Line (T 'sel.hintKeys') 'DarkGray'
-    $answer = Read-Host (T 'sel.choose')
-
-    if ($answer -match '^[Cc]')   { return @() }
-    if ($answer -match '^[AaTt]') { return $candidates }   # A = all / T = todos
-
-    if ([string]::IsNullOrWhiteSpace($answer)) {
-        $contaminated = @($candidates | Where-Object { $_.IsContaminated })
-        if ($contaminated.Count -eq 0) { Write-Line (T 'sel.noneContaminated') 'Yellow' }
-        return $contaminated
-    }
-
-    $selected = @()
-    foreach ($token in ($answer -split ',')) {
-        $token = $token.Trim()
-        if ($token -match '^\d+$') {
-            $index = [int]$token - 1
-            if ($index -ge 0 -and $index -lt $candidates.Count) { $selected += $candidates[$index] }
+    while ($true) {
+        Write-Header $HeaderText
+        Write-Line "  $IntroText" $script:TextColor
+        if ($candidates.Count -eq 0) {
+            Write-Line ''
+            Write-Line (T 'sel.noCandidates') 'DarkYellow'
+            Wait-Menu
+            return @()
         }
+
+        Write-Section (T 'sel.title')
+        if ($note) { Write-Line $note $noteColor; Write-Line '' }
+        if (-not (Test-KeyInput)) { return @(Read-EndpointNumbers -Candidates $candidates -ServiceName $ServiceName) }
+
+        $devices = @(Get-EndpointRows -Endpoints $candidates -ServiceName $ServiceName)
+        $header  = Get-EndpointHeader
+        $layout  = Get-TableLayout -Rows (@($header) + $devices) -Room ((Get-ScreenWidth) - $indent)
+        $rows    = @($devices | ForEach-Object {
+            [pscustomobject]@{ Key = ''; Description = ''; Heading = ''; Lines = @(Get-EndpointLines -Row $_ -Layout $layout) }
+        })
+        if ($layout) { Write-Segments (@(New-Segment (' ' * $indent)) + (Get-EndpointLines -Row $header -Layout $layout -IsHeader).Segments) }
+
+        $answer = Read-List -Rows $rows -State $state -Hints (T 'sel.hints' @($script:MoveChars)) -Multi
+        if ($null -eq $answer) { continue }
+        if ($answer.Action -eq 'cancel') { return @() }
+        if ($state.Checked -notcontains $true) { $note, $noteColor = (T 'sel.checkOne'), 'DarkYellow'; continue }
+        for ($i = 0; $i -lt $candidates.Count; $i++) { if ($state.Checked[$i]) { $candidates[$i] } }
+        return
     }
-    return $selected
+}
+
+function Show-ActionResult {
+    <#
+        Ends an action by reading the devices again and saying how many are really
+        clean and, when a service name is given, protected.
+    #>
+    param([array]$Selected, [string]$ServiceName, [string]$OneText, [string]$ManyText, [string]$Advice)
+
+    $after = @(Get-AudioEndpoints)
+    $done  = @($Selected | Where-Object {
+        $chosen = $_
+        $now    = @($after | Where-Object { $_.Kind -eq $chosen.Kind -and $_.Guid -eq $chosen.Guid })[0]
+        $now -and -not $now.IsContaminated -and
+        (-not $ServiceName -or (Get-BlockStatus -Endpoint $now -ServiceName $ServiceName))
+    }).Count
+
+    Write-Section (T 'result.section')
+    Write-Line ''
+    if ($done -lt $Selected.Count) {
+        Write-Verdict ([pscustomobject]@{ Icon = $script:BadChar; Color = 'Red'; Text = (T 'result.failed' @(($Selected.Count - $done), $Selected.Count)); Advice = (T 'result.failedAdvice') })
+        return
+    }
+    $text = if ($done -eq 1) { $OneText } else { $ManyText }
+    Write-Verdict ([pscustomobject]@{ Icon = $script:GoodChar; Color = 'DarkGreen'; Text = $text; Advice = $Advice })
 }
 
 # ==============================================================================
@@ -1826,13 +2140,13 @@ function Show-ServiceDetail {
     param($Service)
 
     if (-not $Service) {
-        Write-Line (T 'diag.serviceMissing') 'DarkGray'
+        Write-Line (T 'diag.serviceMissing') $script:TextColor
         return
     }
 
-    Write-Line (T 'diag.serviceName'    @($Service.Name)) 'DarkGray'
-    Write-Line (T 'diag.serviceDisplay' @($Service.DisplayName)) 'DarkGray'
-    Write-Line (T 'diag.serviceState'   @($Service.State, $Service.StartMode)) 'DarkGray'
+    Write-Line (T 'diag.serviceName'    @($Service.Name)) $script:TextColor
+    Write-Line (T 'diag.serviceDisplay' @($Service.DisplayName)) $script:TextColor
+    Write-Line (T 'diag.serviceState'   @($Service.State, $Service.StartMode)) $script:TextColor
 
     # Read the setting itself: sc.exe output is localized and was printed
     # raw, in the system language, whatever the interface language was.
@@ -1847,53 +2161,73 @@ function Show-ServiceDetail {
         3       { T 'diag.sidRestricted' }
         default { T 'diag.sidNone' }
     }
-    Write-Line (T 'diag.serviceSid' @($sidText)) 'DarkGray'
+    Write-Line (T 'diag.serviceSid' @($sidText)) $script:TextColor
 }
 
 function Show-Diagnosis {
-    <#
-        The answer first, then the devices, and the technical details last: they
-        matter in a bug report, not to most of the people reading the screen.
-    #>
+    # The answer and the devices. The technical part has a screen of its own.
     param($Service, [array]$Endpoints)
 
     Write-Header (T 'diag.title')
 
     $serviceName  = if ($Service) { $Service.Name } else { '' }
-    $contaminated = @($Endpoints | Where-Object { $_.IsContaminated })
     $summary      = Get-Summary -Service $Service -Endpoints $Endpoints
 
     Write-Line ''
     Write-Verdict -Verdict (Get-Verdict -Service $Service -Summary $summary)
+    Write-Line ''
+    Show-EndpointTable -Endpoints @(Get-RelevantEndpoints -Service $Service -Endpoints $Endpoints) -ServiceName $serviceName
 
-    # Inactive endpoints only when there is something to say about them.
-    $listed = @($Endpoints | Where-Object {
-        $_.IsActive -or $_.IsContaminated -or
-        ($serviceName -and -not $_.IsRealtekNative -and (Get-BlockStatus -Endpoint $_ -ServiceName $serviceName))
-    })
-    Write-Section (T 'diag.devicesSection')
-    Show-EndpointTable -Endpoints $listed -ServiceName $serviceName
-
-    if (@($contaminated | Where-Object { -not $_.IsActive }).Count -gt 0) {
+    if (@($Endpoints | Where-Object { $_.IsContaminated -and -not $_.IsActive }).Count -gt 0) {
         Write-Line ''
         Write-Line (T 'diag.inactiveNote') 'DarkYellow'
     }
+}
 
-    Write-Section (T 'diag.detailsSection')
-    Write-Line (T 'diag.toolVersion' @($script:Version)) 'DarkGray'
+function Get-RelevantEndpoints {
+    # Inactive endpoints only when there is something to say about them.
+    param($Service, [array]$Endpoints)
+    $Endpoints | Where-Object {
+        $_.IsActive -or $_.IsContaminated -or
+        ($Service -and -not $_.IsRealtekNative -and (Get-BlockStatus -Endpoint $_ -ServiceName $Service.Name))
+    }
+}
+
+function Show-DiagnosisDetails {
+    # Everything a bug report needs, with the names Windows uses.
+    param($Service, [array]$Endpoints)
+
+    Write-Header (T 'diag.detailsTitle')
+    Write-Line (T 'diag.detailsNote') $script:TextColor
+    Write-Line ''
+    Write-Line (T 'diag.toolVersion' @($script:Version)) $script:TextColor
     Show-ServiceDetail -Service $Service
     Write-Line ''
-    Show-Endpoints -Endpoints $listed
+    Show-Endpoints -Endpoints @(Get-RelevantEndpoints -Service $Service -Endpoints $Endpoints)
 
-    foreach ($endpoint in $contaminated) {
+    foreach ($endpoint in @($Endpoints | Where-Object { $_.IsContaminated })) {
         Write-Line ''
-        Write-Line "    >> $($endpoint.Kind) - $($endpoint.Name) $($endpoint.Guid)" 'Gray'
+        Write-Line "    >> $($endpoint.Kind) - $($endpoint.Name) $($endpoint.Guid)" $script:TextColor
         Show-ChainDetail -Endpoint $endpoint
         if ($Service) {
             $blocked = Get-BlockStatus -Endpoint $endpoint -ServiceName $Service.Name
             $text    = if ($blocked) { T 'diag.blockYes' } else { T 'diag.blockNo' }
-            Write-Line ((T 'diag.blockActive') + $text) 'Gray'
+            Write-Line ((T 'diag.blockActive') + $text) $script:TextColor
         }
+    }
+}
+
+function Read-DiagnosisKey {
+    # Returns 'details', 'back', or 'redraw' when the window was resized.
+    if (-not (Test-KeyInput)) {
+        if ("$(Read-Host)" -match '^\s*[Dd]') { return 'details' }
+        return 'back'
+    }
+    while ($true) {
+        $key = Read-Key
+        if ($null -eq $key) { return 'redraw' }
+        if ("$($key.Key)" -eq 'D') { return 'details' }
+        if ('Enter', 'Escape' -contains "$($key.Key)") { return 'back' }
     }
 }
 
@@ -1901,35 +2235,39 @@ function Invoke-Diagnosis {
     param($Service)
 
     $endpoints = @(Get-AudioEndpoints)
-    do {
-        Show-Diagnosis -Service $Service -Endpoints $endpoints
-        Write-Host ''
-        Write-Host (T 'common.pause') -ForegroundColor DarkGray
-        $answer = Read-Answer
-    } while ($null -eq $answer)
+    $details   = $false
+    Clear-KeyBuffer
+    while ($true) {
+        if ($details) { Show-DiagnosisDetails -Service $Service -Endpoints $endpoints }
+        else          { Show-Diagnosis        -Service $Service -Endpoints $endpoints }
+
+        Write-Line ''
+        $hints = if ($details) { T 'diag.hintsDetails' } else { T 'diag.hints' }
+        foreach ($line in @(Split-Hints -Text $hints -Width ((Get-ScreenWidth) - 2))) { Write-Line "  $line" 'DarkCyan' }
+
+        $answer = Read-DiagnosisKey
+        if ($answer -eq 'details') { $details = $true }
+        if ($answer -eq 'back') {
+            if (-not $details) { return }
+            $details = $false
+        }
+    }
 }
 
 function Invoke-Cleanup {
-    Write-Header (T 'clean.title')
-
-    Write-Line (T 'clean.intro') 'Gray'
-
     $endpoints = Get-AudioEndpoints
-    $selected  = @(Select-Endpoints -Endpoints $endpoints -TitleKey 'sel.titleClean')
+    $selected  = @(Select-Endpoints -Endpoints $endpoints -HeaderText (T 'clean.title') -IntroText (T 'clean.intro'))
 
-    if ($selected.Count -eq 0) {
-        Write-Line (T 'common.nothingSelected') 'Yellow'; Wait-Menu; return
-    }
+    if ($selected.Count -eq 0) { return }
 
     Write-Line ''
     if (-not (Confirm-Action (T 'clean.confirm' @($selected.Count)))) {
-        Write-Line (T 'common.cancelled') 'Yellow'; Wait-Menu; return
+        Write-Line (T 'common.cancelled') 'DarkYellow'; Wait-Menu; return
     }
 
     foreach ($endpoint in $selected) {
         Write-Line ''
-        Write-Line ">> $(Get-EndpointTitle -Endpoint $endpoint)" 'White'
-        Show-ChainDetail -Endpoint $endpoint
+        Write-Line ">> $(Get-EndpointTitle -Endpoint $endpoint)" $script:TextColor
         if (-not (Backup-Endpoint -Endpoint $endpoint)) {
             Write-Line (T 'backup.skipDevice') 'Red'
             continue
@@ -1939,8 +2277,8 @@ function Invoke-Cleanup {
 
     Write-Line ''
     [void](Restart-AudioService -Ask)
-    Write-Line ''
-    Write-Line (T 'clean.warnReturns') 'Yellow'
+    Show-ActionResult -Selected $selected -OneText (T 'clean.doneOne') -Advice (T 'clean.warnReturns') `
+                      -ManyText (T 'clean.doneMany' @($selected.Count))
 
     Wait-Menu
 }
@@ -1948,32 +2286,21 @@ function Invoke-Cleanup {
 function Invoke-Block {
     param($Service)
 
-    Write-Header (T 'block.title')
-
     if (-not $Service) {
-        Write-Line (T 'block.serviceMissing') 'Yellow'
+        Write-Header (T 'block.title')
+        Write-Line (T 'block.serviceMissing') 'DarkYellow'
         Wait-Menu; return
     }
 
-    Write-Line (T 'block.howTitle') 'White'
-    Write-Line (T 'block.how1')  'Gray'
-    Write-Line (T 'block.how2')  'Gray'
-    Write-Line ''
-    Write-Line (T 'block.notTitle') 'White'
-    Write-Line (T 'block.not1') 'Gray'
-    Write-Line (T 'block.not2') 'Gray'
-    Write-Line (T 'block.not3') 'Gray'
-
     $endpoints = Get-AudioEndpoints
-    $selected  = @(Select-Endpoints -Endpoints $endpoints -TitleKey 'sel.titleProtect' -ServiceName $Service.Name)
+    $selected  = @(Select-Endpoints -Endpoints $endpoints -ServiceName $Service.Name `
+                                    -HeaderText (T 'block.title') -IntroText (T 'block.intro'))
 
-    if ($selected.Count -eq 0) {
-        Write-Line (T 'common.nothingSelected') 'Yellow'; Wait-Menu; return
-    }
+    if ($selected.Count -eq 0) { return }
 
     Write-Line ''
     if (-not (Confirm-Action (T 'block.confirm' @($selected.Count)))) {
-        Write-Line (T 'common.cancelled') 'Yellow'; Wait-Menu; return
+        Write-Line (T 'common.cancelled') 'DarkYellow'; Wait-Menu; return
     }
 
     Write-Line ''
@@ -1983,12 +2310,12 @@ function Invoke-Block {
         if ($serviceState.Status -ne 'Stopped') {
             Stop-Service -Name $Service.Name -Force
             Start-Sleep -Seconds 2
-            Write-Line (T 'block.stopped') 'Green'
+            Write-Line (T 'block.stopped') 'DarkGreen'
         } else {
             Write-Line (T 'block.alreadyStopped') 'DarkGreen'
         }
     } catch {
-        Write-Line (T 'common.warning' @($_.Exception.Message)) 'Yellow'
+        Write-Line (T 'common.warning' @($_.Exception.Message)) 'DarkYellow'
     }
 
     Write-Section (T 'block.sidSection')
@@ -2000,9 +2327,8 @@ function Invoke-Block {
     Write-Section (T 'block.applySection')
     foreach ($endpoint in $selected) {
         Write-Line ''
-        Write-Line ">> $(Get-EndpointTitle -Endpoint $endpoint)" 'White'
+        Write-Line ">> $(Get-EndpointTitle -Endpoint $endpoint)" $script:TextColor
 
-        Show-ChainDetail -Endpoint $endpoint
         if (-not (Backup-Endpoint -Endpoint $endpoint)) {
             Write-Line (T 'backup.skipDevice') 'Red'
             continue
@@ -2014,16 +2340,14 @@ function Invoke-Block {
     Write-Line ''
     [void](Restart-AudioService -Ask)
 
-    Write-Section (T 'block.nextSection')
-    Write-Line (T 'block.next1') 'White'
-    Write-Line "      Set-Service -Name $($Service.Name) -StartupType Automatic" 'DarkGray' -NoWrap
-    Write-Line ''
-    Write-Line (T 'block.next2')  'White'
-    Write-Line (T 'block.next2b') 'Gray'
-    Write-Line ''
-    Write-Line (T 'block.next3') 'White'
-    Write-Line ''
-    Write-Line (T 'block.fallback') 'Yellow'
+    Show-ActionResult -Selected $selected -ServiceName $Service.Name -OneText (T 'block.doneOne') `
+                      -ManyText (T 'block.doneMany' @($selected.Count)) -Advice (T 'block.doneAdvice')
+
+    if ($Service.StartMode -ne 'Auto') {
+        Write-Line ''
+        Write-Line "    $(T 'block.next1')" $script:TextColor
+        Write-Line "    Set-Service -Name $($Service.Name) -StartupType Automatic" $script:TextColor -NoWrap
+    }
 
     Wait-Menu
 }
@@ -2037,21 +2361,21 @@ function Restart-AudioService {
     param([switch]$Ask)
 
     if ($Ask -and -not (Confirm-Action (T 'audio.offer'))) {
-        Write-Line (T 'audio.manualHint') 'Gray'
-        Write-Line '    Restart-Service Audiosrv -Force' 'DarkGray'
+        Write-Line (T 'audio.manualHint') $script:TextColor
+        Write-Line '    Restart-Service Audiosrv -Force' $script:TextColor
         return $false
     }
 
-    Write-Line (T 'audio.restarting') 'Gray'
+    Write-Line (T 'audio.restarting') $script:TextColor
     try {
         Restart-Service -Name Audiosrv -Force -ErrorAction Stop
         Start-Sleep -Seconds 2
-        Write-Line (T 'audio.done') 'Green'
+        Write-Line (T 'audio.done') 'DarkGreen'
         return $true
     } catch {
         Write-Line (T 'audio.failed' @($_.Exception.Message)) 'Red'
-        Write-Line (T 'audio.manualHint') 'Gray'
-        Write-Line '    Restart-Service Audiosrv -Force' 'DarkGray'
+        Write-Line (T 'audio.manualHint') $script:TextColor
+        Write-Line '    Restart-Service Audiosrv -Force' $script:TextColor
         return $false
     }
 }
@@ -2059,13 +2383,13 @@ function Restart-AudioService {
 function Invoke-AudioRestart {
     Write-Header (T 'audio.title')
 
-    Write-Line (T 'audio.explain') 'Gray'
+    Write-Line (T 'audio.explain') $script:TextColor
     Write-Line ''
-    Write-Line (T 'audio.warn') 'Yellow'
+    Write-Line (T 'audio.warn') 'DarkYellow'
     Write-Line ''
 
     if (-not (Confirm-Action (T 'audio.confirm'))) {
-        Write-Line (T 'common.cancelled') 'Yellow'
+        Write-Line (T 'common.cancelled') 'DarkYellow'
         Wait-Menu; return
     }
 
@@ -2079,7 +2403,7 @@ function Invoke-Revert {
     Write-Header (T 'revert.title')
 
     if (-not $Service) {
-        Write-Line (T 'svc.notFound') 'Yellow'
+        Write-Line (T 'svc.notFound') 'DarkYellow'
         Wait-Menu; return
     }
 
@@ -2089,7 +2413,7 @@ function Invoke-Revert {
     })
 
     if ($blocked.Count -eq 0) {
-        Write-Line (T 'revert.none') 'Yellow'
+        Write-Line (T 'revert.none') 'DarkYellow'
         Wait-Menu; return
     }
 
@@ -2098,19 +2422,19 @@ function Invoke-Revert {
 
     Write-Line ''
     if (-not (Confirm-Action (T 'revert.confirm') -DefaultNo)) {
-        Write-Line (T 'common.cancelled') 'Yellow'; Wait-Menu; return
+        Write-Line (T 'common.cancelled') 'DarkYellow'; Wait-Menu; return
     }
 
     foreach ($endpoint in $blocked) {
         Write-Line ''
-        Write-Line ">> $(Get-EndpointTitle -Endpoint $endpoint)" 'White'
+        Write-Line ">> $(Get-EndpointTitle -Endpoint $endpoint)" $script:TextColor
         [void](Remove-EndpointBlock -Endpoint $endpoint -ServiceName $Service.Name -RestoreOwner)
     }
 
     Write-Line ''
-    Write-Line (T 'revert.aclNote') 'Gray'
-    Write-Line (T 'revert.sidNote') 'Gray'
-    Write-Line (T 'revert.sidDisable' @($Service.Name)) 'DarkGray' -NoWrap
+    Write-Line (T 'revert.aclNote') $script:TextColor
+    Write-Line (T 'revert.sidNote') $script:TextColor
+    Write-Line (T 'revert.sidDisable' @($Service.Name)) $script:TextColor -NoWrap
 
     Wait-Menu
 }
@@ -2118,10 +2442,9 @@ function Invoke-Revert {
 function Invoke-ServiceControl {
     param($Service)
 
-    Write-Header (T 'svc.title')
-
     if (-not $Service) {
-        Write-Line (T 'svc.notFound') 'Yellow'
+        Write-Header (T 'svc.title')
+        Write-Line (T 'svc.notFound') 'DarkYellow'
         Wait-Menu; return
     }
 
@@ -2131,22 +2454,28 @@ function Invoke-ServiceControl {
     $startMode = (Get-CimInstance Win32_Service -Filter "Name='$($Service.Name)'" -ErrorAction SilentlyContinue).StartMode
     if (-not $startMode) { $startMode = $Service.StartMode }
 
-    Write-Line (T 'svc.name'    @($Service.Name)) 'White'
-    Write-Line (T 'svc.state'   @($state)) 'Gray'
-    Write-Line (T 'svc.startup' @($startMode)) 'Gray'
+    $rows = @(
+        (New-MenuRow '1' (T 'svc.opt1') (T 'svc.opt1Desc') '')
+        (New-MenuRow '2' (T 'svc.opt2') (T 'svc.opt2Desc') '')
+        (New-MenuRow '3' (T 'svc.opt3') (T 'svc.opt3Desc') '')
+        (New-MenuRow '0' (T 'menu.back') (T 'menu.backDesc') '')
+    )
+    # These act at once, so a stray ENTER must only go back.
+    $list = New-ListState -Index ($rows.Count - 1)
+    Clear-KeyBuffer
 
-    Write-Line ''
-    Write-Line (T 'svc.warn1') 'Yellow'
-    Write-Line (T 'svc.warn3') 'Green'
-
-    Write-Line ''
-    Write-Line (T 'svc.opt1') 'White'
-    Write-Line (T 'svc.opt2') 'White'
-    Write-Line (T 'svc.opt3') 'White'
-    Write-Line (T 'svc.opt0') 'DarkGray'
-    Write-Line ''
-
-    $choice = Read-Host (T 'common.option')
+    do {
+        Write-Header (T 'svc.title')
+        Write-Line (T 'svc.name'    @($Service.Name)) $script:TextColor
+        Write-Line (T 'svc.state'   @($state)) $script:TextColor
+        Write-Line (T 'svc.startup' @($startMode)) $script:TextColor
+        Write-Line ''
+        Write-Line (T 'svc.warn1') 'DarkYellow'
+        Write-Line (T 'svc.warn3') 'DarkGreen'
+        Write-Line ''
+        $answer = Read-List -Rows $rows -State $list -Hints (T 'menu.hintsMore' @($script:MoveChars))
+    } while ($null -eq $answer -or $answer.Action -eq 'other')
+    $choice = $answer.Key
 
     try {
         switch ($choice) {
@@ -2154,20 +2483,20 @@ function Invoke-ServiceControl {
                 Stop-Service -Name $Service.Name -Force -ErrorAction SilentlyContinue
                 Set-Service  -Name $Service.Name -StartupType Disabled
                 Write-Line ''
-                Write-Line (T 'svc.doneDisabled') 'Green'
+                Write-Line (T 'svc.doneDisabled') 'DarkGreen'
             }
             '2' {
                 Set-Service   -Name $Service.Name -StartupType Automatic
                 Start-Service -Name $Service.Name -ErrorAction SilentlyContinue
                 Write-Line ''
-                Write-Line (T 'svc.doneEnabled') 'Green'
+                Write-Line (T 'svc.doneEnabled') 'DarkGreen'
             }
             '3' {
                 Stop-Service -Name $Service.Name -Force
                 Write-Line ''
-                Write-Line (T 'svc.doneStopped') 'Green'
+                Write-Line (T 'svc.doneStopped') 'DarkGreen'
             }
-            default { Wait-Menu; return }
+            default { return }
         }
     } catch {
         Write-Line (T 'common.error' @($_.Exception.Message)) 'Red'
@@ -2180,31 +2509,31 @@ function Show-Backups {
     Write-Header (T 'backup.title')
 
     if (-not (Test-Path $script:BackupFolder)) {
-        Write-Line (T 'backup.noneYet') 'Yellow'
-        Write-Line (T 'backup.expectedPath' @($script:BackupFolder)) 'DarkGray'
+        Write-Line (T 'backup.noneYet') 'DarkYellow'
+        Write-Line (T 'backup.expectedPath' @($script:BackupFolder)) $script:TextColor
         Wait-Menu; return
     }
 
     $files = @(Get-ChildItem -Path $script:BackupFolder -Filter '*.reg' -ErrorAction SilentlyContinue |
                Sort-Object LastWriteTime -Descending)
 
-    Write-Line (T 'backup.folder' @($script:BackupFolder)) 'Gray' -NoWrap
+    Write-Line (T 'backup.folder' @($script:BackupFolder)) $script:TextColor -NoWrap
     Write-Line ''
 
     if ($files.Count -eq 0) {
-        Write-Line (T 'backup.folderEmpty') 'Yellow'
+        Write-Line (T 'backup.folderEmpty') 'DarkYellow'
     } else {
         foreach ($file in $files) {
             Write-Host ("    {0:yyyy-MM-dd HH:mm}  " -f $file.LastWriteTime) `
-                       -NoNewline -ForegroundColor DarkGray
-            Write-Host $file.Name -ForegroundColor White
+                       -NoNewline -ForegroundColor $script:TextColor
+            Write-Host $file.Name -ForegroundColor $script:TextColor
         }
 
         Write-Line ''
-        Write-Line (T 'backup.restoreHint') 'Gray'
-        Write-Line ('    reg.exe import "' + (Join-Path $script:BackupFolder $files[0].Name) + '"') 'DarkGray' -NoWrap
+        Write-Line (T 'backup.restoreHint') $script:TextColor
+        Write-Line ('    reg.exe import "' + (Join-Path $script:BackupFolder $files[0].Name) + '"') $script:TextColor -NoWrap
         Write-Line ''
-        Write-Line (T 'backup.restoreNote') 'DarkGray'
+        Write-Line (T 'backup.restoreNote') $script:TextColor
     }
 
     Wait-Menu
@@ -2213,30 +2542,41 @@ function Show-Backups {
 function Show-About {
     Write-Header (T 'about.title')
 
-    Write-Line (T 'about.sympTitle') 'White'
-    Write-Line (T 'about.symp') 'Gray'
+    Write-Line (T 'about.sympTitle') $script:TextColor
+    Write-Line (T 'about.symp') $script:TextColor
 
     Write-Line ''
-    Write-Line (T 'about.causeTitle') 'White'
-    Write-Line (T 'about.cause') 'Gray'
+    Write-Line (T 'about.causeTitle') $script:TextColor
+    Write-Line (T 'about.cause') $script:TextColor
     Write-Line ''
-    Write-Line (T 'about.regNote') 'Gray'
+    Write-Line (T 'about.regNote') $script:TextColor
     Write-Line '    HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio' 'DarkCyan' -NoWrap
     Write-Line '         \Render|Capture\{endpoint}\FxProperties' 'DarkCyan'
 
     Write-Line ''
-    Write-Line (T 'about.orderTitle') 'White'
-    Write-Line (T 'about.order1') 'Gray'
-    Write-Line (T 'about.order2') 'Gray'
-    Write-Line (T 'about.order3') 'Gray'
-    Write-Line (T 'about.order4') 'Gray'
+    Write-Line (T 'block.howTitle') $script:TextColor
+    Write-Line (T 'block.how1') $script:TextColor
+    Write-Line (T 'block.how2') $script:TextColor
 
     Write-Line ''
-    Write-Line (T 'about.failTitle') 'White'
-    Write-Line (T 'about.fail') 'Gray'
+    Write-Line (T 'block.notTitle') $script:TextColor
+    Write-Line (T 'block.not1') $script:TextColor
+    Write-Line (T 'block.not2') $script:TextColor
+    Write-Line (T 'block.not3') $script:TextColor
 
     Write-Line ''
-    Write-Line (T 'about.warnTitle') 'Yellow'
+    Write-Line (T 'about.orderTitle') $script:TextColor
+    Write-Line (T 'about.order1') $script:TextColor
+    Write-Line (T 'about.order2') $script:TextColor
+    Write-Line (T 'about.order3') $script:TextColor
+    Write-Line (T 'about.order4') $script:TextColor
+
+    Write-Line ''
+    Write-Line (T 'about.failTitle') $script:TextColor
+    Write-Line (T 'about.fail') $script:TextColor
+
+    Write-Line ''
+    Write-Line (T 'about.warnTitle') 'DarkYellow'
     Write-Line (T 'about.warn') 'DarkYellow'
 
     Wait-Menu
@@ -2275,7 +2615,7 @@ function Get-Summary {
 function Get-Verdict {
     <#
         Turns the counts into what the user needs: what is going on, and which
-        option to use, if any. Option is the menu number to highlight.
+        option to use, if any. Option is the key of the menu row to recommend.
     #>
     param($Service, $Summary)
 
@@ -2285,108 +2625,110 @@ function Get-Verdict {
         $advice, $option = if (-not $Service)                { (T 'verdict.adviseClean'), '2' }
                            elseif ($Summary.NotHeld -eq $count) { (T 'verdict.adviseNotHeld'), '7' }
                            else                              { (T 'verdict.adviseBlock'), '3' }
-        return [pscustomobject]@{ Color = 'Red'; Text = $text; Advice = $advice; Option = $option }
+        return [pscustomobject]@{ Icon = $script:BadChar; Color = 'Red'; Text = $text; Advice = $advice; Option = $option }
     }
 
     if (-not $Service) {
-        return [pscustomobject]@{ Color = 'Gray'; Text = (T 'verdict.noService'); Advice = (T 'verdict.adviseNoService'); Option = '' }
-    }
-    if ($Summary.Blocked -eq 0) {
-        return [pscustomobject]@{ Color = 'Green'; Text = (T 'verdict.clean'); Advice = (T 'verdict.adviseLater'); Option = '' }
+        return [pscustomobject]@{ Icon = $script:DotChar; Color = $script:TextColor; Text = (T 'verdict.noService'); Advice = (T 'verdict.adviseNoService'); Option = '' }
     }
 
     # The service state says nothing here: it runs at startup and now and then,
     # so finding it stopped is normal and the block does not need it running.
-    return [pscustomobject]@{ Color = 'Green'; Text = (T 'verdict.protected'); Advice = ''; Option = '' }
+    $advice = if ($Summary.Blocked -eq 0) { T 'verdict.adviseLater' } else { T 'verdict.protectedCount' @($Summary.Blocked) }
+    return [pscustomobject]@{ Icon = $script:GoodChar; Color = 'DarkGreen'; Text = (T 'verdict.clean'); Advice = $advice; Option = '' }
 }
 
 function Write-Verdict {
     param($Verdict)
-    Write-Field -Label "  $($script:DotChar) " -Value $Verdict.Text -LabelWidth 4 -LabelColor $Verdict.Color -ValueColor White
-    if ($Verdict.Advice) { Write-Line "    $($Verdict.Advice)" 'Yellow' }
+    Write-Field -Label "  $($Verdict.Icon) " -Value $Verdict.Text -LabelWidth 4 -LabelColor $Verdict.Color -ValueColor $script:TextColor
+    if ($Verdict.Advice) { Write-Line "    $($Verdict.Advice)" }
 }
 
-function Write-MenuOption {
-    param([string]$Number, [string]$Name, [string]$Description, [string]$Recommended)
-    $isRecommended = ($Number -eq $Recommended)
-    $marker = if ($isRecommended) { '  > ' } else { '    ' }
-    $color  = if ($isRecommended) { 'Green' } else { 'White' }
-    Write-Field -Label ($marker + "[$Number] " + $Name) -Value $Description -LabelWidth 29 -LabelColor $color
-}
+function Write-Banner {
+    $version = "v$($script:Version)"
+    $inner   = [Math]::Min((Get-ScreenWidth), 64) - 4
+    $edge    = $script:LineChar * $inner
+    $gap     = ' ' * [Math]::Max(1, $inner - 4 - $script:ToolName.Length - $version.Length)
+    $corner  = $script:CornerChars
+    # In a short window the frame gives its lines to the options.
+    $framed  = (Get-ScreenHeight) -ge 28
 
-function Write-MenuFooter {
-    # The minor options in as few lines as fit, never splitting one of them.
-    $room = (Get-ScreenWidth) - 4
-    $line = ''
-    foreach ($item in ((T 'menu.footer') -split '\s{3,}')) {
-        if ($line -and ($line.Length + 3 + $item.Length) -gt $room) {
-            Write-Host "    $line" -ForegroundColor DarkGray
-            $line = ''
-        }
-        $line = if ($line) { "$line   $item" } else { $item }
+    if ($framed) {
+        Write-Host ''
+        Write-Host "  $($corner[0])$edge$($corner[1])" -ForegroundColor DarkCyan
+        Write-Host "  $($corner[4])" -NoNewline -ForegroundColor DarkCyan
     }
-    Write-Host "    $line" -ForegroundColor DarkGray
+    Write-Host "  $($script:ToolName)" -NoNewline -ForegroundColor DarkCyan
+    Write-Host "$gap$version  " -NoNewline:$framed -ForegroundColor DarkCyan
+    if ($framed) {
+        Write-Host $corner[4] -ForegroundColor DarkCyan
+        Write-Host "  $($corner[2])$edge$($corner[3])" -ForegroundColor DarkCyan
+    }
+    Write-Host ''
+}
+
+function Get-MenuRows {
+    # The numbers are the ones of every release, so they are not in order.
+    param([string]$Recommended)
+
+    New-MenuRow '1' (T 'menu.opt1') (T 'menu.opt1Desc') $Recommended
+    New-MenuRow '3' (T 'menu.opt3') (T 'menu.opt3Desc') $Recommended
+    New-MenuRow '4' (T 'menu.opt4') (T 'menu.opt4Desc') $Recommended
+    New-MenuRow '2' (T 'menu.opt2') (T 'menu.opt2Desc') $Recommended -Heading (T 'menu.groupOther')
+    New-MenuRow '5' (T 'menu.opt5') (T 'menu.opt5Desc') $Recommended
+    New-MenuRow '6' (T 'menu.opt6') (T 'menu.opt6Desc') $Recommended
+    New-MenuRow '7' (T 'menu.opt7') (T 'menu.opt7Desc') $Recommended
+    New-MenuRow '8' (T 'menu.opt8') (T 'menu.opt8Desc') $Recommended
+    New-MenuRow '9' (T 'menu.opt9') (T 'menu.opt9Desc') $Recommended
+    New-MenuRow '0' (T 'menu.exit') (T 'menu.exitDesc') $Recommended
 }
 
 function Show-Menu {
+    # Everything above the rows. Read-List draws those.
+    param($Verdict)
+
+    Clear-Host
+    Write-Banner
+    Write-Verdict -Verdict $Verdict
+    Write-Host ''
+    Write-Line "  $(T 'menu.question')" $script:TextColor
+}
+
+function Read-Menu {
+    # Shows the menu until an option is confirmed, and returns its number. What
+    # is recommended starts as the current row.
     param($Service, $Summary)
 
     $verdict = Get-Verdict -Service $Service -Summary $Summary
-    $state   = if (-not $Service) { T 'menu.serviceMissing' }
-               elseif ($Service.StartMode -eq 'Disabled' -and $Service.State -eq 'Stopped') { T 'menu.serviceDisabled' }
-               else {
-                   switch ($Service.State) {
-                       'Running' { T 'menu.serviceRunning' }
-                       'Stopped' { T 'menu.serviceStopped' }
-                       default   { "$($Service.State)" }
-                   }
-               }
+    $rows    = @(Get-MenuRows -Recommended $verdict.Option)
+    $state   = New-ListState -Index ([Math]::Max(0, (Find-RowIndex -Rows $rows -Key $verdict.Option)))
 
-    Clear-Host
-    Write-Host ''
-    Write-Host '  Realtek APO Fix' -NoNewline -ForegroundColor Cyan
-    Write-Host "  v$($script:Version)" -ForegroundColor DarkGray
-    Write-Rule -Color DarkCyan
-    Write-Host ''
-    Write-Verdict -Verdict $verdict
-    Write-Host ''
-    Write-Field -Label ('    ' + (T 'menu.service')) -Value $state -LabelWidth 24
-    Write-Field -Label ('    ' + (T 'menu.blocks')) -Value $Summary.Blocked -LabelWidth 24
-
-    $pick = $verdict.Option
-    Write-Host ''
-    Write-Host ('  ' + (T 'menu.groupMain')) -ForegroundColor DarkCyan
-    Write-MenuOption '1' (T 'menu.opt1') (T 'menu.opt1Desc') $pick
-    Write-MenuOption '3' (T 'menu.opt3') (T 'menu.opt3Desc') $pick
-    Write-Host ''
-    Write-Host ('  ' + (T 'menu.groupOther')) -ForegroundColor DarkCyan
-    Write-MenuOption '2' (T 'menu.opt2') (T 'menu.opt2Desc') $pick
-    Write-MenuOption '4' (T 'menu.opt4') (T 'menu.opt4Desc') $pick
-    Write-MenuOption '5' (T 'menu.opt5') (T 'menu.opt5Desc') $pick
-    Write-MenuOption '9' (T 'menu.opt9') (T 'menu.opt9Desc') $pick
-    Write-Host ''
-    Write-MenuFooter
-    Write-Host ''
+    do {
+        Show-Menu -Verdict $verdict
+        $answer = Read-List -Rows $rows -State $state -Hints (T 'menu.hints' @($script:MoveChars))
+    } while ($null -eq $answer -or $answer.Action -ne 'pick')
+    return $answer.Key
 }
 
 function Select-Language {
-    <#
-        Asks for the interface language. The current value of $script:Language
-        (guessed from the system culture) is offered as the default, so ENTER
-        is enough.
-    #>
-    $default = if ($script:Language -eq 'pt') { '2' } else { '1' }
+    # Asks for the interface language. The one guessed from the system starts as
+    # the current row, so ENTER is enough.
+    $rows = @(
+        (New-MenuRow '1' (T 'lang.optionEn') '' '')
+        (New-MenuRow '2' (T 'lang.optionPt') '' '')
+    )
+    $state = New-ListState -Index ([int]($script:Language -eq 'pt'))
+    Clear-KeyBuffer
 
-    Write-Header (T 'lang.prompt')
-    Write-Host ''
-    Write-Host ('  ' + (T 'lang.optionEn')) -ForegroundColor White
-    Write-Host ('  ' + (T 'lang.optionPt')) -ForegroundColor White
-    Write-Host ''
+    do {
+        Clear-Host
+        Write-Banner
+        Write-Line "  $(T 'lang.prompt')" $script:TextColor
+        Write-Host ''
+        $answer = Read-List -Rows $rows -State $state -Hints (T 'menu.hints' @($script:MoveChars))
+    } while ($null -eq $answer -or $answer.Action -eq 'other')
 
-    $answer = Read-Host ('  ' + (T 'lang.choice') + " [$default]")
-    if ([string]::IsNullOrWhiteSpace($answer)) { $answer = $default }
-
-    $script:Language = if ($answer.Trim() -eq '2') { 'pt' } else { 'en' }
+    $script:Language = if ($state.Index -eq 1) { 'pt' } else { 'en' }
 }
 
 # ==============================================================================
@@ -2410,14 +2752,14 @@ $isAdministrator = Test-Administrator
 # on systems where the new process does not get administrator rights either.
 if (-not $isAdministrator -and $PSCommandPath -and -not $Relaunched) {
     Write-Host ''
-    Write-Host (T 'admin.requesting') -ForegroundColor Yellow
+    Write-Host (T 'admin.requesting') -ForegroundColor DarkYellow
     if (Start-ElevatedCopy -ScriptPath $PSCommandPath -RequestedLanguage $requestedLanguage) {
-        Write-Host (T 'admin.opened') -ForegroundColor Green
+        Write-Host (T 'admin.opened') -ForegroundColor DarkGreen
         exit 0
     }
     Write-Host ''
     Write-Host (T 'admin.denied') -ForegroundColor Red
-    Write-Host (T 'admin.deniedHint') -ForegroundColor Yellow
+    Write-Host (T 'admin.deniedHint') -ForegroundColor DarkYellow
     Write-Host ''
     exit 1
 }
@@ -2426,14 +2768,14 @@ if (-not $isAdministrator) {
     Write-Host ''
     Write-Host (T 'admin.required') -ForegroundColor Red
     Write-Host ''
-    Write-Host (T 'admin.howTitle') -ForegroundColor Yellow
-    Write-Host (T 'admin.how1') -ForegroundColor Gray
-    Write-Host (T 'admin.how2') -ForegroundColor Gray
-    Write-Host (T 'admin.how3') -ForegroundColor Gray
-    Write-Host (T 'admin.how4') -ForegroundColor Gray
+    Write-Host (T 'admin.howTitle') -ForegroundColor DarkYellow
+    Write-Host (T 'admin.how1') -ForegroundColor $script:TextColor
+    Write-Host (T 'admin.how2') -ForegroundColor $script:TextColor
+    Write-Host (T 'admin.how3') -ForegroundColor $script:TextColor
+    Write-Host (T 'admin.how4') -ForegroundColor $script:TextColor
     Write-Host ''
-    Write-Host (T 'admin.policyHint') -ForegroundColor Yellow
-    Write-Host '    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass' -ForegroundColor DarkGray
+    Write-Host (T 'admin.policyHint') -ForegroundColor DarkYellow
+    Write-Host '    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass' -ForegroundColor $script:TextColor
     Write-Host ''
     exit 1
 }
@@ -2444,19 +2786,16 @@ if (-not $requestedLanguage) { Select-Language }
 [void](Initialize-Privileges)
 
 Write-Host ''
-Write-Host (T 'common.detecting') -ForegroundColor DarkGray
+Write-Host (T 'common.detecting') -ForegroundColor $script:TextColor
 
 while ($true) {
     # Read again on every pass: blocking stops the service, and a state cached
     # at startup would keep reporting it as running.
     $service = Find-RealtekService
     $summary = Get-Summary -Service $service
-    do {
-        Show-Menu -Service $service -Summary $summary
-        $choice = Read-Answer ('  ' + (T 'common.option'))
-    } while ($null -eq $choice)
+    Clear-KeyBuffer
 
-    switch ($choice.Trim()) {
+    switch (Read-Menu -Service $service -Summary $summary) {
         # The menu may have been open for a while, so do not reuse its reading.
         '1' { Invoke-Diagnosis      -Service (Find-RealtekService) }
         '2' { Invoke-Cleanup }
@@ -2469,7 +2808,7 @@ while ($true) {
         '8' { $script:Language = if ($script:Language -eq 'pt') { 'en' } else { 'pt' } }
         '0' {
               Write-Host ''
-              Write-Host (T 'common.bye') -ForegroundColor Cyan
+              Write-Host (T 'common.bye') -ForegroundColor DarkCyan
               Write-Host ''
               exit 0
             }
