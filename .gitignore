@@ -1,3 +1,7 @@
 *.reg
 original_owners.txt
 RealtekAPOFix_Backups/
+
+# Claude Code: personal notes and local settings
+CLAUDE.local.md
+.claude/settings.local.json
