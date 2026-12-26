@@ -4,6 +4,40 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — 2026-12-26
+
+### Added
+- **The script asks for administrator rights itself** and reopens in an elevated
+  window, instead of only explaining how to do it. The window is in Windows
+  Terminal when it is installed, otherwise in the classic PowerShell console.
+- **`START-HERE.bat`, to open the tool with a double-click.** It also avoids
+  the "not digitally signed" error of downloaded scripts, bypassing the execution
+  policy for that one process only.
+- Releases now include `Fix-RealtekAPO.zip`, with the launcher and the script.
+- The menu starts by saying whether any device has the problem, and the option
+  that solves it starts selected.
+- Fixing and cleaning end by reading the devices again and saying how many are
+  really protected or clean.
+
+### Changed
+- **New interface.** Options are chosen with the arrow keys and ENTER, and the
+  devices with check boxes. The numbers are the same as before, and a line below
+  the options explains the selected one.
+- Options have new names, in everyday words: "Diagnose" is now "See my devices",
+  "Apply block" is "Fix and protect" and "Revert block" is "Undo the protection".
+- Devices are shown in a table, with those already protected marked. The
+  technical details, needed in bug reports, open with the D key.
+- The screens adapt to the width of the window: text wraps at words, and tables
+  become short blocks when there is no room. The menus and the device lists
+  redraw themselves when the window is resized.
+- Colors were chosen to be readable in every Windows Terminal theme, light ones
+  included.
+
+### Fixed
+- `-Language` was ignored, and the language was never asked: the tool always
+  started in English. The parameter shared its variable with the current language
+  and was overwritten by the default.
+
 ## [1.1.1] — 2026-12-26
 
 ### Fixed
