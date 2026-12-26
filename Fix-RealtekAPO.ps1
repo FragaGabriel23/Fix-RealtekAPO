@@ -43,7 +43,7 @@
     Registry backups (.reg) are written before any change.
 
     Tested on Windows 10 / 11 x64.
-    Version: 1.1.1
+    Version: 1.2.0
     License: MIT
 #>
 
@@ -367,7 +367,7 @@ Set-Alias -Name T -Value Get-Text -Scope Script
 # ==============================================================================
 
 # Shown under the menu banner, so bug reports can say which build they ran.
-$script:Version = '1.1.1'
+$script:Version = '1.2.0'
 
 # Backups land on the Desktop; fall back to the user profile, then to TEMP,
 # in case the Desktop folder is redirected or unavailable.
