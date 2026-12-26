@@ -13,8 +13,10 @@ ruled out on a real machine, with the evidence.
 
 - `Fix-RealtekAPO.ps1`: the whole tool, in one file of about 2,800 lines. It is the single
   source of truth, with no build step.
-- `Fix-RealtekAPO.bat`: double-click launcher that only starts the `.ps1` next to it. The
+- `START-HERE.bat`: double-click launcher that only starts the `.ps1` next to it. The
   `.ps1` asks for elevation itself. No logic goes in the `.bat`.
+  Its name differs from the script's on purpose: Windows hides extensions, and two files that look the
+  same confuse people who are not developers.
 - `tests/Validate.ps1`: static checks. **Run it after every change.**
 - `tests/Launcher.ps1`: behaviour tests for the launcher, elevation and `-Language`, Windows only.
   Run it after changing the `.bat` or the entry point. It simulates elevation, so the real UAC
@@ -114,6 +116,10 @@ for the output.
 - **Windows Terminal splits its command line at every `;`**, even inside quotes. Escape it as `\;`.
 - **The "runas" verb of `.bat` files breaks on parentheses.** It runs `cmd /C "%1"`, which fails
   in a folder like `Fix-RealtekAPO (1)`. That is one reason the `.ps1` elevates itself.
+- **Elevated programs do not see the user's network drives.** `Resolve-NetworkPath` turns `Z:\` into
+  its network path. A file that cannot be opened sets no `$LASTEXITCODE`: check `$?` too.
+- **Text length is not text width.** Chinese, Japanese and Korean characters take two columns. Use
+  `Get-TextWidth` and `Format-Cell` for device names, or the lists cannot redraw in place.
 - **The Realtek service is not always running.** It runs at startup and at other moments, so
   "stopped" is normal: never treat it as a problem or as a sign that something is pending.
 - **`sc.exe` output is localized.** Read service settings from
@@ -134,7 +140,7 @@ for the output.
   `gh release create vX.Y.Z --title "Realtek APO Fix vX.Y.Z"` with
   `Fix-RealtekAPO.ps1` and `Fix-RealtekAPO.zip` attached. The `.zip` holds the `.ps1` and the
   `.bat`, and its name never changes, because the READMEs link to it:
-  `Compress-Archive -Path Fix-RealtekAPO.bat, Fix-RealtekAPO.ps1 -DestinationPath ..\Fix-RealtekAPO.zip`
+  `Compress-Archive -Path START-HERE.bat, Fix-RealtekAPO.ps1 -DestinationPath ..\Fix-RealtekAPO.zip`
 - Commit messages use Conventional Commits, in English and ASCII. Write each message to a
   file and commit with `git commit -F`.
 - When giving the maintainer commands, put one per line in separate blocks: pasting

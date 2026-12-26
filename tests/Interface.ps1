@@ -22,6 +22,8 @@ if ($entry -lt 0) { throw 'entry point marker not found' }
 # Everything above the entry point only defines functions and settings.
 . ([scriptblock]::Create($source.Substring(0, $entry)))
 
+$realReadKey = ${function:Read-Key}   # replaced below, and tested on its own at the end
+
 # --- stand-ins: the screen is collected as text, and the machine is made up -----
 $script:Screen = New-Object Text.StringBuilder
 $script:Width  = 119
@@ -254,6 +256,24 @@ $text = Get-Screen -Title 'long list' -Press (@('DownArrow') * 18) -Draw {
 Test-That ($text -match "$arrow \[ \] \S+ +Device 19 " -and $text -match '/ 20' -and $text -notmatch 'Device 1 ' -and @($text -split "`n").Count -le $script:Height) 'devices: a long list scrolls' $text
 $script:Height = 40
 
+# Chinese, Japanese and Korean characters take two columns. A row that is wider than the
+# window wraps, and then the list cannot be drawn again in place.
+$katakana = -join [char[]](0x30B9, 0x30D4, 0x30FC, 0x30AB, 0x30FC)
+$hangul   = -join [char[]](0xD5E4, 0xB4DC, 0xC14B)
+$emoji    = [char]::ConvertFromUtf32(0x1F3A7)
+Test-That ((Get-TextWidth $katakana) -eq 10 -and (Get-TextWidth $hangul) -eq 6 -and (Get-TextWidth $emoji) -eq 2 -and (Get-TextWidth 'Fone (R)') -eq 8) 'wide characters: measured in columns'
+$cells = @(0..12 | ForEach-Object { $width = $_; $katakana, "$emoji$hangul", 'Headphones' | ForEach-Object { Get-TextWidth (Format-Cell $_ $width) } | Where-Object { $_ -ne $width } })
+Test-That ($cells.Count -eq 0) 'wide characters: a cell always has the width asked for'
+foreach ($width in 39, 59, 99) {
+    $script:Width   = $width
+    $script:Devices = @((New-Device $katakana ($hangul * 12) '{1}.USB\VID_1'), (New-Device "$emoji Headset" ($katakana * 9) '{1}.USB\VID_1' -Dirty))
+    $text = Get-Screen -Title "wide characters, $width columns" -Press 'DownArrow', 'DownArrow' -Draw {
+        Select-Endpoints -Endpoints $script:Devices -ServiceName 'x' -HeaderText 'X' -IntroText 'Y' }
+    $wide = @($text -split "`n" | Where-Object { (Get-TextWidth $_) -gt $width })
+    Test-That ($wide.Count -eq 0 -and $text.Contains($katakana)) "wide characters: the device list fits $width columns" $text
+}
+$script:Width = 99
+
 $script:HasKeys = $false
 $script:Answer  = '2'
 $script:Devices = @($speakers, (New-Device @headset -Blocked), (New-Device @watch -Dirty))
@@ -291,6 +311,18 @@ foreach ($works in $true, $false) {
 $script:Language = 'pt'
 [void](Get-Screen -Title 'language' -Press 'UpArrow', 'Enter' -Draw { Select-Language })
 Test-That ($script:Language -eq 'en') 'language: the arrow and ENTER choose it'
+
+# The real Read-Key: the size of the window changes while it waits for a key.
+function Test-KeyPressed { return $false }
+# Only the wait after a change is allowed to go on.
+function Start-Sleep { param($Milliseconds) if ($script:Resize) { & $script:Resize; $script:Resize = $null } elseif ($Milliseconds -lt 100) { throw 'still waiting for a key' } }
+foreach ($side in 'Width', 'Height') {
+    $script:Width, $script:Height = 99, 30
+    $script:Resize = { Set-Variable -Name $side -Value 24 -Scope Script }
+    $answer = 'nothing'
+    try { $answer = & $realReadKey } catch { $answer = "$_" }
+    Test-That ($null -eq $answer) "the screen is drawn again when the $($side.ToLower()) of the window changes" "got '$answer'"
+}
 
 [Console]::Out.WriteLine('')
 if ($failures -eq 0) { [Console]::Out.WriteLine('All checks passed.'); exit 0 }

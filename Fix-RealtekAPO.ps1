@@ -537,14 +537,24 @@ function Write-Section {
     Write-Rule
 }
 
+function Get-TextWidth {
+    # Columns a text takes on the screen. Chinese, Japanese and Korean characters
+    # take two. So does an emoji, which already counts as two in .NET.
+    param([string]$Text)
+    $wide = '[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFF60\uFFE0-\uFFE6]'
+    return $Text.Length + [regex]::Matches($Text, $wide).Count
+}
+
 function Format-Cell {
-    # Pads or shortens a text to a fixed width, for table columns.
+    # Pads or shortens a text to a fixed number of columns.
     param([string]$Text, [int]$Width)
-    if ($Text.Length -gt $Width) {
-        if ($Width -le 3) { return $Text.Substring(0, $Width) }
-        return $Text.Substring(0, $Width - 3) + '...'
+
+    if ((Get-TextWidth $Text) -gt $Width) {
+        $dots = if ($Width -gt 3) { '...' } else { '' }
+        while ((Get-TextWidth $Text) -gt $Width - $dots.Length) { $Text = $Text.Substring(0, $Text.Length - 1) }
+        $Text = ($Text -replace '[\uD800-\uDBFF]$', '') + $dots   # never half an emoji
     }
-    return $Text.PadRight($Width)
+    return $Text + ' ' * ($Width - (Get-TextWidth $Text))
 }
 
 function Confirm-Action {
@@ -566,18 +576,27 @@ function Clear-KeyBuffer {
     # Drops the keys pressed while the tool was busy, so that they do not answer
     # a question the user has not seen yet.
     if (-not (Test-KeyInput)) { return }
-    while ([Console]::KeyAvailable) { [void][Console]::ReadKey($true) }
+    while (Test-KeyPressed) { [void][Console]::ReadKey($true) }
+}
+
+function Test-KeyPressed {
+    return [Console]::KeyAvailable
+}
+
+function Get-ScreenSize {
+    return "$(Get-ScreenWidth)x$(Get-ScreenHeight)"
 }
 
 function Read-Key {
-    # Waits for a key. Returns $null when the window width changes, so that the
-    # caller can draw the screen again.
-    $width = Get-ScreenWidth
-    while (-not [Console]::KeyAvailable) {
+    # Waits for a key. Returns $null when the window size changes, so that the
+    # caller can draw the screen again: the height decides how many lines a list
+    # takes, so it matters as much as the width.
+    $size = Get-ScreenSize
+    while (-not (Test-KeyPressed)) {
         Start-Sleep -Milliseconds 40
-        if ((Get-ScreenWidth) -eq $width) { continue }
+        if ((Get-ScreenSize) -eq $size) { continue }
         # Wait for the drag to settle instead of drawing at every step.
-        do { $width = Get-ScreenWidth; Start-Sleep -Milliseconds 120 } while ((Get-ScreenWidth) -ne $width)
+        do { $size = Get-ScreenSize; Start-Sleep -Milliseconds 120 } while ((Get-ScreenSize) -ne $size)
         return $null
     }
     return [Console]::ReadKey($true)
@@ -618,13 +637,13 @@ function Write-Segments {
     foreach ($segment in $Segments) {
         if ($room -le 0) { break }
         $text = $segment.Text
-        if ($text.Length -gt $room) { $text = Format-Cell $text.TrimEnd() $room }
+        if ((Get-TextWidth $text) -gt $room) { $text = Format-Cell $text.TrimEnd() $room }
         if ($Current -and $segment.IsName) {
             Write-Host $text -NoNewline -ForegroundColor Black -BackgroundColor White
         } else {
             Write-Host $text -NoNewline -ForegroundColor $segment.Color
         }
-        $room -= $text.Length
+        $room -= Get-TextWidth $text
     }
     Write-Host (' ' * [Math]::Max(0, $room))
 }
@@ -841,6 +860,18 @@ function Start-ElevatedProcess {
     }
 }
 
+function Resolve-NetworkPath {
+    # Z:\folder\file -> \\server\share\folder\file. Elevated programs do not see the
+    # network drives of the user. Any other path is returned as it is.
+    param([string]$Path)
+
+    if ($Path -notmatch '^([A-Za-z]):\\') { return $Path }
+    $drive = Get-PSDrive -Name $Matches[1] -PSProvider FileSystem -ErrorAction SilentlyContinue
+    if ("$($drive.DisplayRoot)" -notlike '\\*') { return $Path }
+    # Windows PowerShell may leave a null character at the end of DisplayRoot.
+    return $drive.DisplayRoot.TrimEnd([char]0, [char]'\') + $Path.Substring(2)
+}
+
 function Start-ElevatedCopy {
     <#
         Reopens this script as administrator in a new window: in Windows Terminal
@@ -850,13 +881,14 @@ function Start-ElevatedCopy {
     #>
     param([string]$ScriptPath, [string]$RequestedLanguage)
 
-    $quotedPath = [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent($ScriptPath)
+    $quotedPath = [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent((Resolve-NetworkPath $ScriptPath))
     $command    = "& '$quotedPath' -Relaunched"
     if ($RequestedLanguage) { $command += " -Language $RequestedLanguage" }
 
     # -NoExit with a conditional "exit": the window closes when the tool ends
-    # normally, but stays open, showing the error, if it fails or crashes.
-    $arguments  = "-NoProfile -ExecutionPolicy Bypass -NoExit -Command `"$command; if (-not `$LASTEXITCODE) { exit 0 }`""
+    # normally, but stays open, showing the error, if it fails or crashes. $? is
+    # what tells that the file could not be opened: no exit code is set then.
+    $arguments  = "-NoProfile -ExecutionPolicy Bypass -NoExit -Command `"$command; if (`$? -and -not `$LASTEXITCODE) { exit 0 }`""
     $powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
 
     $terminal = Find-WindowsTerminal
@@ -1652,7 +1684,7 @@ function Get-TableLayout {
 
     $minimumName   = 14
     $minimumDevice = 24   # shorter than this, a device cannot be recognised
-    $widest  = { param($Column) ($Rows | ForEach-Object { "$($_.$Column)".Length } | Measure-Object -Maximum).Maximum }
+    $widest  = { param($Column) ($Rows | ForEach-Object { Get-TextWidth "$($_.$Column)" } | Measure-Object -Maximum).Maximum }
     $kind    = & $widest 'Kind'
     $name    = & $widest 'Name'
     $device  = & $widest 'Device'

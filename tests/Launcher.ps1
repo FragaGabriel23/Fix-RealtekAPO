@@ -114,6 +114,18 @@ function Test-WindowStaysOpen {
     return $true
 }
 
+function Get-ElevatedArguments {
+    # What the script would run as administrator for a path, without running it.
+    param([string]$ScriptPath, [string]$NetworkDrive)
+
+    . ([scriptblock]::Create($ps1Source.Substring(0, $ps1Source.IndexOf('#  ENTRY POINT'))))
+    function Find-WindowsTerminal { return $null }
+    function Start-ElevatedProcess { param($FilePath, $Arguments) $script:Elevated = $Arguments; return 'started' }
+    function Get-PSDrive { return [pscustomobject]@{ DisplayRoot = $NetworkDrive } }
+    [void](Start-ElevatedCopy -ScriptPath $ScriptPath)
+    return $script:Elevated
+}
+
 Write-Host ''
 Write-Host 'START-HERE.bat and administrator rights' -ForegroundColor Cyan
 
@@ -174,6 +186,19 @@ try {
     Write-Check ($got -match 'relaunched=True asks=True') 'uses the PowerShell window if Windows Terminal does not open' "'$got': $($results.fallback.Output)"
 
     Write-Check (Test-WindowStaysOpen $dirs.crash) 'the window stays open when the tool crashes'
+
+    # The elevated copy may not see the file, as in a drive of another session.
+    $info = New-Object Diagnostics.ProcessStartInfo (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'), (Get-ElevatedArguments (Join-Path $work 'gone\Fix-RealtekAPO.ps1'))
+    $info.UseShellExecute = $true; $info.WindowStyle = 'Hidden'
+    $process = [Diagnostics.Process]::Start($info)
+    $closed  = $process.WaitForExit(6000)
+    if (-not $closed) { $process.Kill() }
+    Write-Check (-not $closed) 'the window stays open when the script cannot be opened'
+
+    $got = Get-ElevatedArguments "Z:\My tools\Fix-RealtekAPO.ps1" -NetworkDrive "\\server\share$([char]0)"
+    Write-Check ($got.Contains("& '\\server\share\My tools\Fix-RealtekAPO.ps1'")) 'a network drive becomes its network path' $got
+    $got = Get-ElevatedArguments 'C:\My tools\Fix-RealtekAPO.ps1'
+    Write-Check ($got.Contains("& 'C:\My tools\Fix-RealtekAPO.ps1'")) 'a local path stays as it is' $got
 
     $open    = Test-WindowStaysOpen $dirs.loop
     $started = @(Get-Content -LiteralPath (Join-Path $dirs.loop 'pids.txt')).Count
