@@ -94,7 +94,7 @@ records the original owner so it can be restored on revert.
 
 ## Usage
 
-1. Download `Fix-RealtekAPO.ps1`
+1. Download `Fix-RealtekAPO.ps1` from the [latest release](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest)
 2. Open **PowerShell as Administrator**
 3. Run it:
 
@@ -116,7 +116,7 @@ To skip the language prompt:
 |---|---|
 | 1 | `[1] Diagnose` — confirm this is your case |
 | 2 | `[3] Apply block` — backs up, cleans, protects, and offers to restart Windows audio so the fix applies immediately |
-| 3 | **Reboot** — the service runs at startup and at other moments during normal use; this is what proves the block holds |
+| 3 | **Reboot** — blocking stops the service until the next startup. The service runs at startup and at other moments during normal use; this is what proves the block holds |
 | 4 | `[1] Diagnose` — confirm the endpoint stayed clean |
 
 ### Menu
@@ -142,6 +142,11 @@ of known GUIDs.
 
 The diagnosis lists every CLSID in each effects chain with its vendor and the DLL behind it.
 If you open an issue, include that output — it is what makes a report actionable.
+It shows the names of your devices, which may include your own name (a paired phone, for
+instance), so review it before posting.
+
+Contaminated devices that are not connected right now, such as a paired Bluetooth headset, are
+listed with their state and can be cleaned and blocked too.
 
 ---
 

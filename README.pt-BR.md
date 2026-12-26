@@ -95,7 +95,7 @@ aplica a regra e registra o proprietário original para poder restaurá-lo na re
 
 ## Como usar
 
-1. Baixe o `Fix-RealtekAPO.ps1`
+1. Baixe o `Fix-RealtekAPO.ps1` na [release mais recente](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest)
 2. Abra o **PowerShell como Administrador**
 3. Execute:
 
@@ -117,7 +117,7 @@ Para pular a pergunta de idioma:
 |---|---|
 | 1 | `[1] Diagnóstico` — confirma se o seu caso é este |
 | 2 | `[3] Aplicar bloqueio` — faz backup, limpa, protege e oferece reiniciar o áudio do Windows para a correção valer na hora |
-| 3 | **Reinicie** — o serviço roda no boot e em outros momentos de uso; é isso que prova que o bloqueio segura |
+| 3 | **Reinicie** — o bloqueio para o serviço até a próxima inicialização. O serviço roda no boot e em outros momentos de uso; é isso que prova que o bloqueio segura |
 | 4 | `[1] Diagnóstico` — confirma que o endpoint continuou limpo |
 
 ### Menu
@@ -143,6 +143,11 @@ de GUIDs conhecidos.
 
 O diagnóstico lista cada CLSID da cadeia de efeitos com o fabricante e a DLL correspondente.
 Se abrir uma issue, inclua essa saída — é ela que torna o relato útil.
+Ela mostra os nomes dos seus dispositivos, que podem conter o seu próprio nome (um celular
+pareado, por exemplo), então revise antes de publicar.
+
+Dispositivos contaminados que não estão conectados no momento, como um headset Bluetooth
+pareado, aparecem com o estado deles e também podem ser limpos e bloqueados.
 
 ---
 

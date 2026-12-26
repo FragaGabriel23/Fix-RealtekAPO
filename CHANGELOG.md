@@ -4,6 +4,31 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] — 2026-12-26
+
+### Fixed
+- **Contaminated endpoints of disconnected devices could not be fixed.** The
+  menu and the diagnosis counted them, but cleaning and blocking listed active
+  endpoints only. Inactive endpoints that are contaminated are now listed too,
+  marked with their state; inactive ones that are clean stay out, so the list
+  is not buried in stale entries.
+- Blocks on inactive endpoints are now counted and shown.
+- The service SID setting was printed as raw `sc.exe` output, in the system
+  language regardless of the interface language. It is now read from the
+  registry and shown localized, with a warning when it is not enabled.
+- Bluetooth hands-free endpoints were shown with no device at all, only as
+  "Headset". They are now recognised as Bluetooth.
+- The menu and the diagnosis kept showing the service state read at startup, so
+  the service still appeared as running after blocking had stopped it. The state
+  is now read each time it is shown.
+
+### Added
+- Endpoint states are named — unplugged, not present, disabled — instead of a
+  number, and the diagnosis shows the device and state of each contaminated
+  endpoint, with a note explaining what an inactive one means.
+- Endpoints are shown with the real name of their device next to the bus, for
+  example `USB Razer 0555 - Razer BlackShark V2 Pro`.
+
 ## [1.1.0] — 2026-09-29
 
 ### Added
