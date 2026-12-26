@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Behaviour tests for Fix-RealtekAPO.bat and for how the script asks for
+    Behaviour tests for START-HERE.bat and for how the script asks for
     administrator rights. Windows only, no elevation needed.
 
 .DESCRIPTION
@@ -23,7 +23,7 @@ $script:Failures = 0
 $root = Split-Path -Parent $PSScriptRoot
 $work = Join-Path ([IO.Path]::GetTempPath()) ('apo-launcher-' + [guid]::NewGuid().ToString('N'))
 
-$batSource = [IO.File]::ReadAllText((Join-Path $root 'Fix-RealtekAPO.bat'))
+$batSource = [IO.File]::ReadAllText((Join-Path $root 'START-HERE.bat'))
 $ps1Source = [IO.File]::ReadAllText((Join-Path $root 'Fix-RealtekAPO.ps1'))
 
 # The parts of the script the copies replace. Each must exist exactly once.
@@ -61,7 +61,7 @@ $asks = -not $requestedLanguage
     if ($DenyUac) { $text = $text.Replace($start, 'throw (New-Object System.ComponentModel.Win32Exception 1223)') }
 
     [IO.File]::WriteAllText((Join-Path $dir 'Fix-RealtekAPO.ps1'), $text)
-    [IO.File]::WriteAllText((Join-Path $dir 'Fix-RealtekAPO.bat'), $batSource)
+    [IO.File]::WriteAllText((Join-Path $dir 'START-HERE.bat'), $batSource)
     return $dir
 }
 
@@ -77,7 +77,7 @@ function Start-Hidden {
 
 function Start-Launcher {
     param([string]$Dir)
-    return Start-Hidden (Join-Path $env:SystemRoot 'System32\cmd.exe') "/d /s /c `"`"$(Join-Path $Dir 'Fix-RealtekAPO.bat')`"`""
+    return Start-Hidden (Join-Path $env:SystemRoot 'System32\cmd.exe') "/d /s /c `"`"$(Join-Path $Dir 'START-HERE.bat')`"`""
 }
 
 function Wait-Result {
@@ -115,7 +115,7 @@ function Test-WindowStaysOpen {
 }
 
 Write-Host ''
-Write-Host 'Fix-RealtekAPO.bat and administrator rights' -ForegroundColor Cyan
+Write-Host 'START-HERE.bat and administrator rights' -ForegroundColor Cyan
 
 foreach ($anchor in $adminCheck, $runAs, $start, $terminal, $askLanguage) {
     if ($ps1Source.Split([string[]]@($anchor), [StringSplitOptions]::None).Count -ne 2) {

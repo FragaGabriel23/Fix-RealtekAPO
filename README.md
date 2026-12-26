@@ -98,8 +98,8 @@ records the original owner so it can be restored on revert.
 
 1. Download [`Fix-RealtekAPO.zip`](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest/download/Fix-RealtekAPO.zip)
 2. Right-click the `.zip` and choose **Extract All**. Do not open the files from inside it
-3. In the extracted folder, double-click **`Fix-RealtekAPO.bat`**. If Windows hides file
-   extensions, it is the *Windows Batch File*
+3. In the extracted folder, double-click **`START-HERE.bat`**, which may appear as just
+   **START-HERE**
 4. Choose **Yes** when Windows asks for administrator rights
 
 The tool opens in a new window, in Windows Terminal if you have it, and asks for the language.

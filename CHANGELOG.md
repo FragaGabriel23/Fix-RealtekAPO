@@ -10,7 +10,7 @@ project uses [Semantic Versioning](https://semver.org/).
 - **The script asks for administrator rights itself** and reopens in an elevated
   window, instead of only explaining how to do it. The window is in Windows
   Terminal when it is installed, otherwise in the classic PowerShell console.
-- **`Fix-RealtekAPO.bat`, to open the tool with a double-click.** It also avoids
+- **`START-HERE.bat`, to open the tool with a double-click.** It also avoids
   the "not digitally signed" error of downloaded scripts, bypassing the execution
   policy for that one process only.
 - Releases now include `Fix-RealtekAPO.zip`, with the launcher and the script.

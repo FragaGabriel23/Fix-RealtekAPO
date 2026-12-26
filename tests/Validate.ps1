@@ -175,8 +175,8 @@ Write-Check $versionsAgree ("version {0} in the script, its help block and CHANG
 
 # --- launcher ----------------------------------------------------------------------
 Write-Host ''
-Write-Host 'Fix-RealtekAPO.bat' -ForegroundColor Cyan
-$launcherPath = Join-Path $Root 'Fix-RealtekAPO.bat'
+Write-Host 'START-HERE.bat' -ForegroundColor Cyan
+$launcherPath = Join-Path $Root 'START-HERE.bat'
 if (-not (Test-Path $launcherPath)) {
     Write-Check $false 'launcher found' $launcherPath
 } else {

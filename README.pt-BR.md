@@ -100,8 +100,8 @@ aplica a regra e registra o proprietário original para poder restaurá-lo na re
 1. Baixe o [`Fix-RealtekAPO.zip`](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest/download/Fix-RealtekAPO.zip)
 2. Clique com o botão direito no `.zip` e escolha **Extrair Tudo**. Não abra os arquivos de
    dentro dele
-3. Na pasta extraída, dê dois cliques no **`Fix-RealtekAPO.bat`**. Se o Windows esconder as
-   extensões, é o *Arquivo em Lotes do Windows*
+3. Na pasta extraída, dê dois cliques no **`START-HERE.bat`**, que pode aparecer só como
+   **START-HERE**
 4. Escolha **Sim** quando o Windows pedir permissão de administrador
 
 A ferramenta abre em uma nova janela, no Windows Terminal se você o tiver, e pergunta o idioma.
