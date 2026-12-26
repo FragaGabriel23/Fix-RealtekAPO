@@ -40,7 +40,7 @@
     Registry backups (.reg) are written before any change.
 
     Tested on Windows 10 / 11 x64.
-    Version: 1.1.0
+    Version: 1.1.1
     License: MIT
 #>
 
@@ -122,6 +122,12 @@ $script:Messages = @{
     'diag.endpointsSection'  = @{ en = 'Active audio endpoints'; pt = 'Endpoints de audio ativos' }
     'diag.resultSection'     = @{ en = 'Result'; pt = 'Resultado' }
     'diag.resultClean'       = @{ en = '    No Realtek contamination detected.'; pt = '    Nenhuma contaminacao Realtek detectada.' }
+    'diag.inactiveNote1'     = @{ en = '    Endpoints marked unplugged, not present or disabled belong to a device'; pt = '    Endpoints marcados como desconectado, ausente ou desativado sao de um' }
+    'diag.inactiveNote2'     = @{ en = '    that is not connected now. They change nothing until it is - then the'; pt = '    dispositivo que nao esta conectado agora. Nao afetam nada ate ele ser' }
+    'diag.inactiveNote3'     = @{ en = '    stray APOs load with it. Clean and block them now with option 3.'; pt = '    conectado - e ai os APOs indevidos carregam junto. Limpe e bloqueie ja pela opcao 3.' }
+    'diag.sidNone'           = @{ en = 'none (the block cannot work until it is enabled)'; pt = 'nenhum (o bloqueio nao funciona ate ser ativado)' }
+    'diag.sidUnrestricted'   = @{ en = 'unrestricted'; pt = 'irrestrito' }
+    'diag.sidRestricted'     = @{ en = 'restricted'; pt = 'restrito' }
     'diag.resultDirty'       = @{ en = '    {0} endpoint(s) carrying stray Realtek APOs:'; pt = '    {0} endpoint(s) com APOs Realtek indevidos:' }
     'diag.blockActive'       = @{ en = '    block active: '; pt = '    bloqueio ativo: ' }
     'diag.blockYes'          = @{ en = 'YES'; pt = 'SIM' }
@@ -138,6 +144,9 @@ $script:Messages = @{
     'ep.noFx'                = @{ en = 'no FX chain'; pt = 'sem cadeia FX' }
     'ep.active'              = @{ en = 'active'; pt = 'ativo' }
     'ep.inactive'            = @{ en = 'inactive({0})'; pt = 'inativo({0})' }
+    'ep.stateDisabled'       = @{ en = 'disabled'; pt = 'desativado' }
+    'ep.stateNotPresent'     = @{ en = 'not present'; pt = 'ausente' }
+    'ep.stateUnplugged'      = @{ en = 'unplugged'; pt = 'desconectado' }
     'ep.noneFound'           = @{ en = '    (no endpoints found)'; pt = '    (nenhum endpoint encontrado)' }
     'ep.fxSfx'               = @{ en = 'SFX (stream)'; pt = 'SFX (stream)' }
     'ep.fxMfx'               = @{ en = 'MFX (mode)'; pt = 'MFX (modo)' }
@@ -337,7 +346,7 @@ Set-Alias -Name T -Value Get-Text -Scope Script
 # ==============================================================================
 
 # Shown under the menu banner, so bug reports can say which build they ran.
-$script:Version = '1.1.0'
+$script:Version = '1.1.1'
 
 # Backups land on the Desktop; fall back to the user profile, then to TEMP,
 # in case the Desktop folder is redirected or unavailable.
@@ -1139,6 +1148,27 @@ function Get-DeviceHint {
     return ''
 }
 
+function Get-EndpointStateText {
+    <#
+        Human-readable endpoint state. DeviceState is a bit field
+        (1 active, 2 disabled, 4 not present, 8 unplugged); the low nibble is
+        what matters here.
+    #>
+    param($Endpoint)
+
+    if ($Endpoint.IsActive) { return T 'ep.active' }
+
+    $code = 0
+    try { $code = ([int64]$Endpoint.State) -band 0xF } catch { }
+
+    switch ($code) {
+        2 { return T 'ep.stateDisabled' }
+        4 { return T 'ep.stateNotPresent' }
+        8 { return T 'ep.stateUnplugged' }
+        default { return T 'ep.inactive' @($Endpoint.State) }
+    }
+}
+
 function Show-Endpoints {
     param([array]$Endpoints, [switch]$ActiveOnly)
 
@@ -1156,8 +1186,7 @@ function Show-Endpoints {
                  elseif ($endpoint.IsRealtekNative) { 'DarkGray' }
                  else                               { 'Green' }
 
-        $stateText = if ($endpoint.IsActive) { T 'ep.active' }
-                     else { T 'ep.inactive' @($endpoint.State) }
+        $stateText = Get-EndpointStateText -Endpoint $endpoint
 
         Write-Host ("    {0,-8} " -f $endpoint.Kind) -NoNewline -ForegroundColor White
         Write-Host $endpoint.Name -NoNewline -ForegroundColor White
@@ -1459,7 +1488,12 @@ function Get-BlockStatus {
 function Select-Endpoints {
     param([array]$Endpoints, [string]$TitleKey = 'sel.titleProtect')
 
-    $candidates = @($Endpoints | Where-Object { -not $_.IsRealtekNative -and $_.IsActive })
+    # Active endpoints, plus inactive ones that are contaminated. Leaving the
+    # latter out made the menu report contamination the user could not fix;
+    # listing every inactive endpoint would bury the list in stale entries.
+    $candidates = @($Endpoints | Where-Object {
+        -not $_.IsRealtekNative -and ($_.IsActive -or $_.IsContaminated)
+    })
 
     if ($candidates.Count -eq 0) {
         Write-Line (T 'sel.noCandidates') 'Yellow'
@@ -1477,6 +1511,10 @@ function Select-Endpoints {
         Write-Host ("[{0}] {1,-8} {2,-22}" -f ($i + 1), $endpoint.Kind, $endpoint.Name) `
                    -NoNewline -ForegroundColor $color
         Write-Host ("{0,-20}" -f $hint) -NoNewline -ForegroundColor DarkCyan
+        if (-not $endpoint.IsActive) {
+            Write-Host (" [{0}]" -f (Get-EndpointStateText -Endpoint $endpoint)) `
+                       -NoNewline -ForegroundColor DarkGray
+        }
         Write-Host $flag -ForegroundColor Red
     }
 
@@ -1519,8 +1557,21 @@ function Invoke-Diagnosis {
         Write-Line (T 'diag.serviceName'    @($Service.Name)) 'White'
         Write-Line (T 'diag.serviceDisplay' @($Service.DisplayName)) 'Gray'
         Write-Line (T 'diag.serviceState'   @($Service.State, $Service.StartMode)) 'Gray'
-        $sid = ((& sc.exe qsidtype $Service.Name 2>&1) -join ' ') -replace '\s+', ' '
-        Write-Line (T 'diag.serviceSid' @($sid.Trim())) 'Gray'
+        # Read the setting itself: sc.exe output is localized and was printed
+        # raw, in the system language, whatever the interface language was.
+        $sidType = 0
+        try {
+            $svcKey  = "HKLM:\SYSTEM\CurrentControlSet\Services\$($Service.Name)"
+            $value   = (Get-ItemProperty -Path $svcKey -Name ServiceSidType -ErrorAction Stop).ServiceSidType
+            if ($null -ne $value) { $sidType = [int]$value }
+        } catch { $sidType = 0 }
+        $sidText  = switch ($sidType) {
+            1       { T 'diag.sidUnrestricted' }
+            3       { T 'diag.sidRestricted' }
+            default { T 'diag.sidNone' }
+        }
+        $sidColor = if ($sidType -eq 0) { 'Yellow' } else { 'Gray' }
+        Write-Line (T 'diag.serviceSid' @($sidText)) $sidColor
     } else {
         Write-Line (T 'diag.serviceMissing') 'Yellow'
         Write-Line (T 'diag.serviceMissingWhy') 'DarkGray'
@@ -1540,7 +1591,10 @@ function Invoke-Diagnosis {
         Write-Line (T 'diag.resultDirty' @($contaminated.Count)) 'Red'
         foreach ($endpoint in $contaminated) {
             Write-Line ''
-            Write-Line "    >> $($endpoint.Kind) - $($endpoint.Name)" 'White'
+            Write-Host "    >> $($endpoint.Kind) - $($endpoint.Name)" -NoNewline -ForegroundColor White
+            Write-Host ("  [{0}]" -f (Get-EndpointStateText -Endpoint $endpoint)) -NoNewline -ForegroundColor DarkGray
+            $hint = Get-DeviceHint -Endpoint $endpoint
+            if ($hint) { Write-Host "  $hint" -ForegroundColor DarkCyan } else { Write-Host '' }
             Show-ChainDetail -Endpoint $endpoint
             if ($Service) {
                 $blocked = Get-BlockStatus -Endpoint $endpoint -ServiceName $Service.Name
@@ -1550,11 +1604,18 @@ function Invoke-Diagnosis {
                 Write-Host $text -ForegroundColor $color
             }
         }
+
+        if (@($contaminated | Where-Object { -not $_.IsActive }).Count -gt 0) {
+            Write-Line ''
+            Write-Line (T 'diag.inactiveNote1') 'DarkYellow'
+            Write-Line (T 'diag.inactiveNote2') 'DarkYellow'
+            Write-Line (T 'diag.inactiveNote3') 'DarkYellow'
+        }
     }
 
     if ($Service) {
         $protected = @($endpoints | Where-Object {
-            -not $_.IsRealtekNative -and $_.IsActive -and
+            -not $_.IsRealtekNative -and
             (Get-BlockStatus -Endpoint $_ -ServiceName $Service.Name)
         })
         if ($protected.Count -gt 0) {
@@ -1565,7 +1626,9 @@ function Invoke-Diagnosis {
                 $color  = if ($endpoint.IsContaminated) { 'Yellow' } else { 'Green' }
                 Write-Host ("    {0,-8} {1,-28} " -f $endpoint.Kind, $endpoint.Name) `
                            -NoNewline -ForegroundColor Gray
-                Write-Host $status -ForegroundColor $color
+                Write-Host $status -NoNewline -ForegroundColor $color
+                if ($endpoint.IsActive) { Write-Host '' }
+                else { Write-Host ("  [{0}]" -f (Get-EndpointStateText -Endpoint $endpoint)) -ForegroundColor DarkGray }
             }
         }
     }
@@ -1948,7 +2011,7 @@ function Get-Summary {
     $blocked = @()
     if ($Service) {
         $blocked = @($endpoints | Where-Object {
-            -not $_.IsRealtekNative -and $_.IsActive -and
+            -not $_.IsRealtekNative -and
             (Get-BlockStatus -Endpoint $_ -ServiceName $Service.Name)
         })
     }
