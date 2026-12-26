@@ -1043,6 +1043,7 @@ function Get-AudioEndpoints {
             if (-not $name) { $name = '(unnamed)' }
 
             $devicePath = if ($properties) { $properties.$($script:PropDevicePath) } else { $null }
+            $deviceName = if ($properties) { $properties.$($script:PropDescription) } else { $null }
             $state      = (Get-ItemProperty -Path $endpointKey.PSPath -ErrorAction SilentlyContinue).DeviceState
 
             $regPath = "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\$kind\$guid"
@@ -1081,6 +1082,7 @@ function Get-AudioEndpoints {
                 Guid            = $guid
                 Name            = $name
                 DevicePath      = $devicePath
+                DeviceName      = $deviceName
                 State           = $state
                 IsActive        = ($state -eq 1)
                 RegPath         = $regPath
@@ -1100,9 +1102,19 @@ function Get-AudioEndpoints {
 
 function Get-DeviceHint {
     <#
-        Extracts a short identifier from the device path so endpoints sharing a
-        friendly name (several "Microphone" entries, for instance) can be told
-        apart in the selection list.
+        Identifies the device behind an endpoint, as "bus - device name", so
+        endpoints sharing a friendly name (several "Microphone" or "Headset"
+        entries, for instance) can be told apart before the user acts on them.
+    #>
+    param($Endpoint)
+
+    $parts = @(@((Get-DeviceBus -Endpoint $Endpoint), $Endpoint.DeviceName) | Where-Object { $_ })
+    return ($parts -join ' - ')
+}
+
+function Get-DeviceBus {
+    <#
+        Extracts the bus and vendor of an endpoint from its device path.
     #>
     param($Endpoint)
 
@@ -1142,8 +1154,9 @@ function Get-DeviceHint {
         return "HDAudio $vendor"
     }
 
-    if ($devicePath -match 'BTHENUM|Bluetooth') { return 'Bluetooth' }
-    if ($devicePath -match 'SWD\\MMDEVAPI')     { return 'virtual' }
+    # Bluetooth enumerators vary by profile: BTHENUM, BTHHFENUM (hands-free), ...
+    if ($devicePath -match '\bBTH\w*\\|Bluetooth') { return 'Bluetooth' }
+    if ($devicePath -match 'SWD\\MMDEVAPI')        { return 'virtual' }
 
     return ''
 }
@@ -2131,23 +2144,22 @@ if (-not (Test-Administrator)) {
 Write-Host ''
 Write-Host (T 'common.detecting') -ForegroundColor DarkGray
 
-$service = Find-RealtekService
-
 while ($true) {
+    # Read again on every pass: blocking stops the service, and a state cached
+    # at startup would keep reporting it as running.
+    $service = Find-RealtekService
     $summary = Get-Summary -Service $service
     Show-Menu -Service $service -Summary $summary
 
     $choice = Read-Host ('   ' + (T 'common.option'))
 
     switch ($choice.Trim()) {
-        '1' { Invoke-Diagnosis      -Service $service }
+        # The menu may have been open for a while, so do not reuse its reading.
+        '1' { Invoke-Diagnosis      -Service (Find-RealtekService) }
         '2' { Invoke-Cleanup }
         '3' { Invoke-Block          -Service $service }
         '4' { Invoke-Revert         -Service $service }
-        '5' {
-              Invoke-ServiceControl -Service $service
-              $service = Find-RealtekService   # state may have changed
-            }
+        '5' { Invoke-ServiceControl -Service $service }
         '6' { Show-Backups }
         '7' { Show-About }
         '9' { Invoke-AudioRestart }

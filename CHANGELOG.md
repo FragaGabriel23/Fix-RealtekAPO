@@ -16,11 +16,18 @@ project uses [Semantic Versioning](https://semver.org/).
 - The service SID setting was printed as raw `sc.exe` output, in the system
   language regardless of the interface language. It is now read from the
   registry and shown localized, with a warning when it is not enabled.
+- Bluetooth hands-free endpoints were shown with no device at all, only as
+  "Headset". They are now recognised as Bluetooth.
+- The menu and the diagnosis kept showing the service state read at startup, so
+  the service still appeared as running after blocking had stopped it. The state
+  is now read each time it is shown.
 
 ### Added
 - Endpoint states are named — unplugged, not present, disabled — instead of a
   number, and the diagnosis shows the device and state of each contaminated
   endpoint, with a note explaining what an inactive one means.
+- Endpoints are shown with the real name of their device next to the bus, for
+  example `USB Razer 0555 - Razer BlackShark V2 Pro`.
 
 ## [1.1.0] — 2026-09-29
 
