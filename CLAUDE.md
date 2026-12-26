@@ -13,7 +13,14 @@ ruled out on a real machine, with the evidence.
 
 - `Fix-RealtekAPO.ps1`: the whole tool, in one file of about 2,100 lines. It is the single
   source of truth, with no build step.
+- `Fix-RealtekAPO.bat`: double-click launcher that only starts the `.ps1` next to it. The
+  `.ps1` asks for elevation itself. No logic goes in the `.bat`.
 - `tests/Validate.ps1`: static checks. **Run it after every change.**
+- `tests/Launcher.ps1`: behaviour tests for the launcher, elevation and `-Language`, Windows only.
+  Run it after changing the `.bat` or the entry point. It simulates elevation, so the real UAC
+  prompt has to be tested by hand. `-WithTerminal` also opens the real Windows Terminal.
+- `tests/Interface.ps1`: draws the menu, the diagnosis and the device list with made-up devices in
+  both languages, from 40 to 160 columns. Run it after changing a screen; `-Show` prints them.
 - `CHANGELOG.md` (Keep a Changelog), plus `README.md` and `README.pt-BR.md`, which must
   stay in step. The investigation is in `docs/`, in both languages.
 
@@ -36,30 +43,38 @@ for the output.
 
 ## Script layout, top to bottom
 
-1. Comment-based help, then `param([ValidateSet('en','pt')][string]$Language)`
+1. Comment-based help, then `param()`: `-Language` and the internal `-Relaunched`
 2. `$script:Messages`: every user-facing string, as `'key' = @{ en = '...'; pt = '...' }`
-3. `Get-Text` (aliased `T`), configuration constants, console helpers
+3. `Get-Text` (aliased `T`), configuration constants, console helpers,
+   `Test-Administrator`, `Find-WindowsTerminal`, `Start-ElevatedProcess`, `Start-ElevatedCopy`
 4. Privileges and ACLs: `Initialize-Privileges` (C# P/Invoke enabling SeTakeOwnership,
    SeRestore and SeBackup), `Set-KeyOwner`, `Edit-KeyAcl`, `Test-KeyWritable`,
    `Grant-KeyWriteAccess`, `Set-RegistryMultiString`, `Remove-RegistryKeyTreeForced`
 5. Discovery: `Find-RealtekService`, `Get-ClsidOwner`, `Get-AudioEndpoints`,
-   `Get-DeviceHint`, `Get-DeviceBus`, `Get-EndpointStateText`
+   `Get-DeviceHint`, `Get-DeviceBus`, `Get-EndpointStateText`,
+   `Show-EndpointTable` (everyday words), `Show-Endpoints` (technical, for bug reports)
 6. One-endpoint operations: `Backup-Endpoint`, `Invoke-EndpointCleanup`,
    `Set-EndpointBlock`, `Remove-EndpointBlock`, `Get-BlockStatus`
 7. Menu actions: `Invoke-Diagnosis`, `Invoke-Cleanup`, `Invoke-Block`, `Invoke-Revert`,
    `Invoke-ServiceControl`, `Show-Backups`, `Show-About`, `Invoke-AudioRestart`
-8. `Show-Menu`, `Select-Language`, then the entry point and the menu loop
+8. `Get-Verdict` (what is going on and which option to use), `Show-Menu`, `Select-Language`, then the entry point and the menu loop
 
 ## Conventions
 
 - Code, comments, identifiers, commits and CHANGELOG are in English. The interface is in
   English and Brazilian Portuguese, and only through `$script:Messages`: never put a
   user-facing literal in code. Every new key needs both languages and the same placeholders.
+  The `.bat` cannot read that table, so its one message is in both languages.
 - Portuguese strings are written without accents (`nao`, `servico`) because the file must
   stay ASCII. Windows PowerShell 5.1 reads a BOM-less script as ANSI.
+- Main screens use everyday words ("affected", "output"). Terms such as endpoint, Render and CLSID
+  belong in the technical details. Lines and symbols come from `[char]` codes, to stay ASCII.
+- Screens adapt to the window. Write text with `Write-Line`, which wraps it, and keep a paragraph in
+  a single message instead of cutting it by hand. Use `-NoWrap` for commands and paths, `Write-Field`
+  for label and value, `Show-EndpointTable` for devices, and `Read-Answer` where a resize must redraw.
 - The target is Windows PowerShell 5.1, which is what users have. The script must also
   parse on PowerShell 7.
-- `.gitattributes` keeps `.ps1` files on CRLF. Do not remove that line.
+- `.gitattributes` keeps `.ps1` and `.bat` files on CRLF. Do not remove those lines.
 - Every registry or ACL change keeps a way back: a `.reg` export before an endpoint is
   touched, the original owner saved to `original_owners.txt`, and option 4 to revert.
 - The version lives in three places that move together: `$script:Version`, the `Version:`
@@ -82,6 +97,14 @@ for the output.
   variable first.
 - **Vendor lookup.** Some APOs, THX Spatial Audio among them, are not under `HKCR\CLSID`.
   `Get-ClsidOwner` also checks PackagedCom and `AudioEngine\AudioProcessingObjects`.
+- **A script parameter and `$script:` share variables.** At script level `$Language` is
+  `$script:Language`, so the default overwrote the parameter and `-Language` was ignored up to
+  v1.1.1. Read `$requestedLanguage` instead. Names are case-insensitive too.
+- **Windows Terminal splits its command line at every `;`**, even inside quotes. Escape it as `\;`.
+- **The "runas" verb of `.bat` files breaks on parentheses.** It runs `cmd /C "%1"`, which fails
+  in a folder like `Fix-RealtekAPO (1)`. That is one reason the `.ps1` elevates itself.
+- **The Realtek service is not always running.** It runs at startup and at other moments, so
+  "stopped" is normal: never treat it as a problem or as a sign that something is pending.
 - **`sc.exe` output is localized.** Read service settings from
   `HKLM\SYSTEM\CurrentControlSet\Services\<name>` instead.
 - **Inactive endpoints** (DeviceState 2, 4 or 8) can be contaminated too. Anything that
@@ -98,7 +121,9 @@ for the output.
 - To release: merge `develop` into `main` with `--no-ff`, tag `vX.Y.Z`, then push `main`,
   `develop` and the tag. Merge `main` back into `develop`. Then run
   `gh release create vX.Y.Z --title "Realtek APO Fix vX.Y.Z"` with
-  `Fix-RealtekAPO.ps1` attached.
+  `Fix-RealtekAPO.ps1` and `Fix-RealtekAPO.zip` attached. The `.zip` holds the `.ps1` and the
+  `.bat`, and its name never changes, because the READMEs link to it:
+  `Compress-Archive -Path Fix-RealtekAPO.bat, Fix-RealtekAPO.ps1 -DestinationPath ..\Fix-RealtekAPO.zip`
 - Commit messages use Conventional Commits, in English and ASCII. Write each message to a
   file and commit with `git commit -F`.
 - When giving the maintainer commands, put one per line in separate blocks: pasting

@@ -95,9 +95,31 @@ aplica a regra e registra o proprietário original para poder restaurá-lo na re
 
 ## Como usar
 
+### Do jeito fácil
+
+1. Baixe o [`Fix-RealtekAPO.zip`](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest/download/Fix-RealtekAPO.zip)
+2. Clique com o botão direito no `.zip` e escolha **Extrair Tudo**. Não abra os arquivos de
+   dentro dele
+3. Na pasta extraída, dê dois cliques no **`Fix-RealtekAPO.bat`**. Se o Windows esconder as
+   extensões, é o *Arquivo em Lotes do Windows*
+4. Escolha **Sim** quando o Windows pedir permissão de administrador
+
+A ferramenta abre em uma nova janela, no Windows Terminal se você o tiver, e pergunta o idioma.
+Siga a [ordem recomendada](#ordem-recomendada).
+
+O Windows pode avisar que o arquivo veio da internet ou tem editor desconhecido, porque ele não
+é assinado digitalmente. Se você baixou desta página, escolha **Executar**, ou **Mais
+informações** e depois **Executar assim mesmo**. Os dois arquivos são texto puro, então dá para
+lê-los antes no Bloco de Notas.
+
+O inicializador não muda as configurações do seu PowerShell: ele libera o script só para a
+janela que abre.
+
+### Pelo PowerShell
+
 1. Baixe o `Fix-RealtekAPO.ps1` na [release mais recente](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest)
-2. Abra o **PowerShell como Administrador**
-3. Execute:
+2. Abra o **PowerShell** na pasta onde você o salvou
+3. Execute e escolha **Sim** quando o Windows pedir permissão de administrador:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -117,23 +139,29 @@ Para pular a pergunta de idioma:
 |---|---|
 | 1 | `[1] Diagnóstico` — confirma se o seu caso é este |
 | 2 | `[3] Aplicar bloqueio` — faz backup, limpa, protege e oferece reiniciar o áudio do Windows para a correção valer na hora |
-| 3 | **Reinicie** — o bloqueio para o serviço até a próxima inicialização. O serviço roda no boot e em outros momentos de uso; é isso que prova que o bloqueio segura |
+| 3 | **Reinicie** — o serviço roda no boot e em outros momentos de uso, não o tempo todo; é isso que prova que o bloqueio segura |
 | 4 | `[1] Diagnóstico` — confirma que o endpoint continuou limpo |
 
 ### Menu
 
 ```
-[1] Diagnóstico          ver o estado atual
-[2] Limpar contaminação  remove os APOs Realtek indevidos
-[3] Aplicar bloqueio     limpa + impede que volte
-[4] Reverter bloqueio    desfaz a proteção
-[5] Controlar o serviço  parar / desativar / reativar
-[6] Backups              lista os backups gerados
-[7] Sobre o problema     explicação e ordem recomendada
-[8] Language             trocar de idioma
-[9] Reiniciar o áudio    aplica alterações sem reiniciar o PC
-[0] Sair
+● 2 dispositivos com efeitos da Realtek indevidos
+  Recomendado: opcao 3, que limpa e impede que volte
+
+PRINCIPAL
+  [1] Diagnostico          ver o que esta afetado
+> [3] Aplicar bloqueio     limpar e impedir que volte
+
+OUTRAS ACOES
+  [2] Limpar               so remover, sem impedir que volte
+  [4] Reverter bloqueio    desfazer a protecao
+  [5] Servico Realtek      parar, desativar ou reativar
+  [9] Reiniciar o audio    aplicar sem reiniciar o PC
+
+  [6] Backups   [7] Sobre   [8] English   [0] Sair
 ```
+
+O topo do menu diz se há algum dispositivo afetado e qual opção usar.
 
 Nada é fixo no código: o nome do serviço é detectado varrendo os serviços instalados, os
 endpoints são enumerados do registro, e cada CLSID da cadeia é resolvido até a DLL que o
@@ -141,7 +169,8 @@ registra — é assim que a ferramenta distingue um APO da Realtek de um do THX,
 Creative, Waves, Razer, Sennheiser, SteelSeries ou Logitech, em vez de depender de uma lista
 de GUIDs conhecidos.
 
-O diagnóstico lista cada CLSID da cadeia de efeitos com o fabricante e a DLL correspondente.
+O diagnóstico dá a resposta primeiro e termina com os detalhes técnicos: cada CLSID da cadeia de
+efeitos dos dispositivos afetados, com o fabricante e a DLL correspondente.
 Se abrir uma issue, inclua essa saída — é ela que torna o relato útil.
 Ela mostra os nomes dos seus dispositivos, que podem conter o seu próprio nome (um celular
 pareado, por exemplo), então revise antes de publicar.

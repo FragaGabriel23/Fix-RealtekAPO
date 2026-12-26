@@ -94,9 +94,29 @@ records the original owner so it can be restored on revert.
 
 ## Usage
 
+### The easy way
+
+1. Download [`Fix-RealtekAPO.zip`](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest/download/Fix-RealtekAPO.zip)
+2. Right-click the `.zip` and choose **Extract All**. Do not open the files from inside it
+3. In the extracted folder, double-click **`Fix-RealtekAPO.bat`**. If Windows hides file
+   extensions, it is the *Windows Batch File*
+4. Choose **Yes** when Windows asks for administrator rights
+
+The tool opens in a new window, in Windows Terminal if you have it, and asks for the language.
+Continue with the [recommended order](#recommended-order).
+
+Windows may warn that the file came from the internet or has an unknown publisher, because it
+is not digitally signed. If you downloaded it from this page, choose **Run**, or **More info**
+and then **Run anyway**. Both files are plain text, so you can read them in Notepad first.
+
+The launcher does not change your PowerShell settings: it lifts the script restriction only for
+the window it opens.
+
+### From PowerShell
+
 1. Download `Fix-RealtekAPO.ps1` from the [latest release](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest)
-2. Open **PowerShell as Administrator**
-3. Run it:
+2. Open **PowerShell** in the folder where you saved it
+3. Run it, and choose **Yes** when Windows asks for administrator rights:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -116,23 +136,29 @@ To skip the language prompt:
 |---|---|
 | 1 | `[1] Diagnose` — confirm this is your case |
 | 2 | `[3] Apply block` — backs up, cleans, protects, and offers to restart Windows audio so the fix applies immediately |
-| 3 | **Reboot** — blocking stops the service until the next startup. The service runs at startup and at other moments during normal use; this is what proves the block holds |
+| 3 | **Reboot** — the service runs at startup and at other moments during normal use, not all the time; this is what proves the block holds |
 | 4 | `[1] Diagnose` — confirm the endpoint stayed clean |
 
 ### Menu
 
 ```
-[1] Diagnose             see the current state
-[2] Clean contamination  remove the stray Realtek APOs
-[3] Apply block          clean + prevent it from returning
-[4] Revert block         undo the protection
-[5] Service control      stop / disable / re-enable
-[6] Backups              list the backups created
-[7] About the problem    explanation and recommended order
-[8] Idioma               switch language
-[9] Restart audio        apply changes without rebooting
-[0] Exit
+● 2 devices carry Realtek effects they should not have
+  Recommended: option 3, which cleans and prevents it from returning
+
+MAIN
+  [1] Diagnose             see what is affected
+> [3] Apply block          clean and prevent it from returning
+
+OTHER ACTIONS
+  [2] Clean                only remove, without preventing its return
+  [4] Revert block         undo the protection
+  [5] Realtek service      stop, disable or re-enable
+  [9] Restart audio        apply changes without rebooting
+
+  [6] Backups   [7] About   [8] Portugues   [0] Exit
 ```
+
+The top of the menu says whether any device is affected and which option to use.
 
 Nothing is hardcoded: the service name is detected by scanning the installed services, the
 endpoints are enumerated from the registry, and each CLSID in a chain is resolved to the DLL
@@ -140,7 +166,8 @@ that registers it — which is how the tool tells a Realtek APO from a THX, Dolb
 Creative, Waves, Razer, Sennheiser, SteelSeries or Logitech one, instead of relying on a list
 of known GUIDs.
 
-The diagnosis lists every CLSID in each effects chain with its vendor and the DLL behind it.
+The diagnosis gives the answer first and ends with the technical details: every CLSID in the
+effects chain of each affected device, with its vendor and the DLL behind it.
 If you open an issue, include that output — it is what makes a report actionable.
 It shows the names of your devices, which may include your own name (a paired phone, for
 instance), so review it before posting.

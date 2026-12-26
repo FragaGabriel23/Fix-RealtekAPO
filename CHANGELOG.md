@@ -4,6 +4,32 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **The script asks for administrator rights itself** and reopens in an elevated
+  window, instead of only explaining how to do it. The window is in Windows
+  Terminal when it is installed, otherwise in the classic PowerShell console.
+- **`Fix-RealtekAPO.bat`, to open the tool with a double-click.** It also avoids
+  the "not digitally signed" error of downloaded scripts, bypassing the execution
+  policy for that one process only.
+- Releases now include `Fix-RealtekAPO.zip`, with the launcher and the script.
+- The menu and the diagnosis start by saying whether any device is affected and
+  which option to use.
+
+### Changed
+- New look. The menu puts the two main options first, with the same numbers as
+  before. Devices are shown in a table, in everyday words, with those already
+  protected marked, and the technical details moved to the end of the diagnosis.
+- The screens adapt to the width of the window: text wraps at words, and tables
+  become short blocks when there is no room. The menu and the diagnosis redraw
+  themselves when the window is resized.
+
+### Fixed
+- `-Language` was ignored, and the language was never asked: the tool always
+  started in English. The parameter shared its variable with the current language
+  and was overwritten by the default.
+
 ## [1.1.1] — 2026-12-26
 
 ### Fixed
