@@ -95,9 +95,31 @@ aplica a regra e registra o proprietário original para poder restaurá-lo na re
 
 ## Como usar
 
+### Do jeito fácil
+
+1. Baixe o [`Fix-RealtekAPO.zip`](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest/download/Fix-RealtekAPO.zip)
+2. Clique com o botão direito no `.zip` e escolha **Extrair Tudo**. Não abra os arquivos de
+   dentro dele
+3. Na pasta extraída, dê dois cliques no **`START-HERE.bat`**, que pode aparecer só como
+   **START-HERE**
+4. Escolha **Sim** quando o Windows pedir permissão de administrador
+
+A ferramenta abre em uma nova janela, no Windows Terminal se você o tiver, e pergunta o idioma.
+Siga a [ordem recomendada](#ordem-recomendada).
+
+O Windows pode avisar que o arquivo veio da internet ou tem editor desconhecido, porque ele não
+é assinado digitalmente. Se você baixou desta página, escolha **Executar**, ou **Mais
+informações** e depois **Executar assim mesmo**. Os dois arquivos são texto puro, então dá para
+lê-los antes no Bloco de Notas.
+
+O inicializador não muda as configurações do seu PowerShell: ele libera o script só para a
+janela que abre.
+
+### Pelo PowerShell
+
 1. Baixe o `Fix-RealtekAPO.ps1` na [release mais recente](https://github.com/FragaGabriel23/Fix-RealtekAPO/releases/latest)
-2. Abra o **PowerShell como Administrador**
-3. Execute:
+2. Abra o **PowerShell** na pasta onde você o salvou
+3. Execute e escolha **Sim** quando o Windows pedir permissão de administrador:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -115,25 +137,40 @@ Para pular a pergunta de idioma:
 
 | Passo | Opção do menu |
 |---|---|
-| 1 | `[1] Diagnóstico` — confirma se o seu caso é este |
-| 2 | `[3] Aplicar bloqueio` — faz backup, limpa, protege e oferece reiniciar o áudio do Windows para a correção valer na hora |
-| 3 | **Reinicie** — o bloqueio para o serviço até a próxima inicialização. O serviço roda no boot e em outros momentos de uso; é isso que prova que o bloqueio segura |
-| 4 | `[1] Diagnóstico` — confirma que o endpoint continuou limpo |
+| 1 | **Ver meus dispositivos** — mostra se o seu caso é este |
+| 2 | **Corrigir e proteger** — faz backup, limpa, protege e oferece reiniciar o áudio do Windows para a correção valer na hora |
+| 3 | Reinicie o PC — o serviço roda no boot e em outros momentos de uso, não o tempo todo; é isso que prova que o bloqueio segura |
+| 4 | **Ver meus dispositivos** — confirma que o dispositivo continuou limpo |
 
 ### Menu
 
 ```
-[1] Diagnóstico          ver o estado atual
-[2] Limpar contaminação  remove os APOs Realtek indevidos
-[3] Aplicar bloqueio     limpa + impede que volte
-[4] Reverter bloqueio    desfaz a proteção
-[5] Controlar o serviço  parar / desativar / reativar
-[6] Backups              lista os backups gerados
-[7] Sobre o problema     explicação e ordem recomendada
-[8] Language             trocar de idioma
-[9] Reiniciar o áudio    aplica alterações sem reiniciar o PC
-[0] Sair
+┌────────────────────────────────────────────────────────────┐
+│  Realtek APO Fix                                           │
+└────────────────────────────────────────────────────────────┘
+
+× 2 dispositivos com problema
+  A Realtek colocou efeitos onde nao devia. Use "Corrigir e proteger".
+
+O que voce quer fazer?
+
+  1  Ver meus dispositivos
+► 3  Corrigir e proteger   recomendado
+  4  Desfazer a protecao
+
+Outras opcoes
+  2  So limpar
+  5  Servico da Realtek
+  6  Backups
+  7  Sobre o problema
+  8  English
+  9  Reiniciar o audio
+  0  Sair
 ```
+
+O topo do menu diz se há algum dispositivo com problema, e a opção que resolve já vem
+selecionada. Mova com as setas, ou vá direto a uma opção pelo número, e confirme com ENTER.
+Uma linha abaixo das opções explica a que está selecionada.
 
 Nada é fixo no código: o nome do serviço é detectado varrendo os serviços instalados, os
 endpoints são enumerados do registro, e cada CLSID da cadeia é resolvido até a DLL que o
@@ -141,8 +178,9 @@ registra — é assim que a ferramenta distingue um APO da Realtek de um do THX,
 Creative, Waves, Razer, Sennheiser, SteelSeries ou Logitech, em vez de depender de uma lista
 de GUIDs conhecidos.
 
-O diagnóstico lista cada CLSID da cadeia de efeitos com o fabricante e a DLL correspondente.
-Se abrir uma issue, inclua essa saída — é ela que torna o relato útil.
+Em **Ver meus dispositivos**, a tecla D abre os detalhes técnicos: cada CLSID da cadeia de
+efeitos dos dispositivos afetados, com o fabricante e a DLL correspondente.
+Se abrir uma issue, inclua essa tela — é ela que torna o relato útil.
 Ela mostra os nomes dos seus dispositivos, que podem conter o seu próprio nome (um celular
 pareado, por exemplo), então revise antes de publicar.
 
@@ -158,9 +196,9 @@ pareado, aparecem com o estado deles e também podem ser limpos e bloqueados.
 - O proprietário original de cada chave alterada é salvo em `original_owners.txt`, na mesma pasta
 - A limpeza **esvazia** as propriedades afetadas em vez de apagá-las, e remove somente os
   CLSIDs que resolvem para a Realtek — todo o resto da cadeia é preservado
-- A opção `[4] Reverter bloqueio` remove a regra Deny e restaura o proprietário original
-- Nada é desinstalado, e o serviço da Realtek só é desativado se você pedir explicitamente na
-  opção `[5]`
+- **Desfazer a proteção** remove a regra Deny e restaura o proprietário original
+- Nada é desinstalado, e o serviço da Realtek só é desativado se você pedir explicitamente em
+  **Serviço da Realtek**
 - Quando uma chave é somente leitura para administradores, a ferramenta assume a
   propriedade e concede escrita ao grupo Administradores antes de limpar. O proprietário
   original é restaurado na reversão; a permissão de escrita permanece.
@@ -173,10 +211,10 @@ pareado, aparecem com o estado deles e também podem ser limpos e bloqueados.
 
 - **O GUID do endpoint muda quando você reinstala o Synapse** (ou qualquer software que recrie
   o dispositivo). O bloqueio está preso a esse GUID, então depois de uma reinstalação é preciso
-  rodar a opção `[3]` novamente no endpoint novo.
+  usar **Corrigir e proteger** novamente no endpoint novo.
 - Se a contaminação voltar *mesmo com o bloqueio aplicado*, quem escreve não é este serviço e
-  sim outro componente — provavelmente o próprio driver, via PnP. Nesse caso, a opção `[5]`
-  (desativar o serviço) é a alternativa garantida. Ela não impede o áudio interno de funcionar;
+  sim outro componente — provavelmente o próprio driver, via PnP. Nesse caso, desativar o serviço
+  (opção **Serviço da Realtek**) é a alternativa garantida. Ela não impede o áudio interno de funcionar;
   apenas remove os efeitos do Realtek Audio Console.
 - Testado no Windows 10 e no Windows 11, x64.
 

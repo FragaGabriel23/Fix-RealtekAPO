@@ -15,7 +15,10 @@
       - a message key used in code but never defined, or defined but never used
       - non-ASCII characters (Windows PowerShell 5.1 reads a BOM-less script as
         ANSI and mangles them)
+      - colors that cannot be read in some Windows Terminal theme
       - the version in the script disagreeing with the top of CHANGELOG.md
+      - the launcher missing, not ASCII, not CRLF (cmd.exe can misread labels in
+        LF files), or pointing at a script that does not exist
 
     Exit code 0 means every check passed.
 
@@ -144,6 +147,17 @@ $bytes    = [System.IO.File]::ReadAllBytes($scriptPath)
 $nonAscii = @(for ($i = 0; $i -lt $bytes.Length; $i++) { if ($bytes[$i] -gt 127) { $i } }).Count
 Write-Check ($nonAscii -eq 0) 'ASCII only (Windows PowerShell 5.1 reads it as ANSI)' "$nonAscii non-ASCII bytes"
 
+# These vanish in some Windows Terminal theme. The one 'Gray' allowed is the
+# fallback of $script:TextColor.
+$source    = [System.IO.File]::ReadAllText($scriptPath)
+$badColors = @([regex]::Matches($source, "'(White|Gray|DarkGray|Yellow|Green|Cyan)'|Color (White|Gray|DarkGray|Yellow|Green|Cyan)\b") |
+               ForEach-Object { $_.Value } | Where-Object { $_ -ne "'Gray'" -and $_ -ne 'Color White' })
+$grays     = [regex]::Matches($source, "'Gray'").Count
+$onWhite   = [regex]::Matches($source, 'Color White\b').Count
+$isBlack   = $source.Contains('-ForegroundColor Black -BackgroundColor White')
+Write-Check ($badColors.Count -eq 0 -and $grays -eq 1 -and $onWhite -eq 1 -and $isBlack) 'only colors that can be read in every theme' `
+            "use `$script:TextColor, Red, DarkGreen, DarkYellow or DarkCyan: $($badColors -join ', ')"
+
 # --- version -----------------------------------------------------------------------
 $versionAssign = @(Get-Ast $ast $tAssign | Where-Object { $_.Left.Extent.Text -eq '$script:Version' }) | Select-Object -First 1
 $scriptVersion = if ($versionAssign) { $versionAssign.Right.Extent.Text.Trim("'`"") } else { $null }
@@ -158,6 +172,27 @@ if (Test-Path $changelogPath) {
 $versionsAgree = $scriptVersion -and ($scriptVersion -eq $helpVersion) -and ($scriptVersion -eq $logVersion)
 Write-Check $versionsAgree ("version {0} in the script, its help block and CHANGELOG.md" -f $scriptVersion) `
     ("script: $scriptVersion / help block: $helpVersion / CHANGELOG: $logVersion")
+
+# --- launcher ----------------------------------------------------------------------
+Write-Host ''
+Write-Host 'START-HERE.bat' -ForegroundColor Cyan
+$launcherPath = Join-Path $Root 'START-HERE.bat'
+if (-not (Test-Path $launcherPath)) {
+    Write-Check $false 'launcher found' $launcherPath
+} else {
+    $launcher = [System.IO.File]::ReadAllText($launcherPath)
+    Write-Check ($launcher -notmatch '[^\x00-\x7F]') 'ASCII only'
+    Write-Check ($launcher -notmatch '(?<!\r)\n') 'CRLF line endings'
+
+    $target = [regex]::Match($launcher, '-File "%~dp0([^"]+)"')
+    Write-Check ($target.Success -and (Test-Path (Join-Path $Root $target.Groups[1].Value))) `
+        'the script it starts exists' $target.Groups[1].Value
+
+    $labels  = @([regex]::Matches($launcher, '(?m)^:(\w+)') | ForEach-Object { $_.Groups[1].Value })
+    $jumps   = @([regex]::Matches($launcher, 'goto :(\w+)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    $unknown = @($jumps | Where-Object { $labels -notcontains $_ })
+    Write-Check ($unknown.Count -eq 0) 'every label it jumps to exists' ($unknown -join ', ')
+}
 
 # ------------------------------------------------------------------------------
 Write-Host ''
